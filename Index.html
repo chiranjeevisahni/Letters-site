@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Get Through It: Letters From Someone Who’s Been There</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blackbean: '#1B0F0A',
+            cinereous: '#9C8782',
+            olive: '#9CA66B',
+            vanilla: '#F3E5C8',
+            bloodred: '#B91C1C',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+            hindi: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #1B0F0A;
+      color: #F3E5C8;
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body.lang-hi {
+      font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .font-display {
+      font-family: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+    }
+    .hairline-rule {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(156, 135, 130, 0.45), transparent);
+      margin: 2.35rem 0;
+    }
+
+    /* Decorative translucent 3D floating stationery envelopes (non-interactive, pointer-events: none, zero numbers) */
+    .floating-envelope-prop {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      width: 102px;
+      height: 72px;
+      opacity: 0.58;
+      border-radius: 5px;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.42));
+      transform-style: preserve-3d;
+      animation: whimsyEnvelopeFloat var(--dur, 22s) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+    .floating-envelope-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    @keyframes whimsyEnvelopeFloat {
+      0% {
+        transform: translate3d(0, 0, 0) rotateX(11deg) rotateY(-13deg) rotateZ(var(--rot, -5deg));
+      }
+      50% {
+        transform: translate3d(var(--dx, 13px), var(--dy, -15px), 24px) rotateX(-9deg) rotateY(14deg) rotateZ(calc(var(--rot, -5deg) * -0.75));
+      }
+      100% {
+        transform: translate3d(calc(var(--dx, 13px) * -0.6), calc(var(--dy, -15px) * 0.7), 12px) rotateX(9deg) rotateY(-11deg) rotateZ(var(--rot, -5deg));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .floating-envelope-prop {
+        width: 72px;
+        height: 52px;
+        opacity: 0.52;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-envelope-prop {
+        animation: none;
+      }
+    }
+
+    /* High-contrast Vanilla surfaces */
+    .vanilla-sheet {
+      background-color: #F3E5C8;
+      color: #1B0F0A;
+      border: 1px solid rgba(156, 135, 130, 0.58);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.44);
+    }
+    .letter-card {
+      background-color: #F3E5C8;
+      color: #1B0F0A;
+      border: 1px solid rgba(156, 135, 130, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .letter-card:hover {
+      transform: translateY(-2px);
+      border-color: #9CA66B;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Fresh pressed-stationery Connect With Me surface (no inner dark border) */
+    .connect-stationery-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(156, 166, 107, 0.22), transparent 62%),
+        radial-gradient(circle at 100% 100%, rgba(185, 28, 28, 0.06), transparent 55%),
+        linear-gradient(180deg, #F7ECD5 0%, #EFE0C0 100%);
+      color: #1B0F0A;
+      border: 1px solid rgba(156, 135, 130, 0.52);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.44);
+    }
+    .connect-watermark-monogram {
+      position: absolute;
+      right: -0.35rem;
+      bottom: -1.65rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 9.5rem;
+      line-height: 1;
+      color: rgba(156, 135, 130, 0.14);
+      pointer-events: none;
+      user-select: none;
+    }
+    .connect-channel-pill {
+      background-color: rgba(255, 252, 245, 0.72);
+      border: 1px solid rgba(156, 135, 130, 0.34);
+      box-shadow: 0 4px 14px rgba(27, 15, 10, 0.05);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .connect-channel-pill:hover {
+      background-color: rgba(255, 253, 248, 0.9);
+      border-color: rgba(156, 166, 107, 0.72);
+    }
+    .single-line-email {
+      white-space: nowrap;
+      font-size: clamp(0.84rem, 3.1vw, 1.24rem);
+      letter-spacing: -0.01em;
+    }
+
+    /* Keepsake closing signature plaque for With love, Chiranjeevi */
+    .signature-keepsake-plaque {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.45rem 2.25rem 1.35rem;
+      border-radius: 1.5rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(156, 166, 107, 0.16), transparent 68%),
+        linear-gradient(180deg, rgba(243, 229, 200, 0.07), rgba(243, 229, 200, 0.025));
+      border: 1px solid rgba(156, 166, 107, 0.48);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38), inset 0 0 0 4px rgba(27, 15, 10, 0.72), inset 0 0 0 5px rgba(243, 229, 200, 0.16);
+    }
+    .signature-mini-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #D92B2B, #B91C1C 68%, #7B1010 100%);
+      border: 1.5px solid rgba(212, 168, 79, 0.78);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(243, 229, 200, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .signature-mini-seal::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 9999px;
+      border: 1px solid rgba(243, 229, 200, 0.5);
+    }
+
+    .lang-pill-active {
+      background-color: #B91C1C;
+      color: #F3E5C8;
+    }
+    .lang-pill-inactive {
+      background-color: transparent;
+      color: #F3E5C8;
+    }
+    .lang-pill-inactive:hover {
+      background-color: rgba(243, 229, 200, 0.14);
+    }
+    .modal-backdrop {
+      background-color: rgba(16, 8, 5, 0.84);
+      backdrop-filter: blur(4px);
+    }
+    .vanilla-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .vanilla-scroll::-webkit-scrollbar-track {
+      background: rgba(27, 15, 10, 0.08);
+      border-radius: 9999px;
+    }
+    .vanilla-scroll::-webkit-scrollbar-thumb {
+      background: rgba(27, 15, 10, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-olive selection:text-blackbean">
+  <!-- Decorative translucent 3D floating stationery envelopes (non-interactive, zero numbers) -->
+  <div id="floatingField" aria-hidden="true"></div>
+
+  <!-- Top centered language switcher bar -->
+  <header class="sticky top-0 z-30 w-full bg-blackbean/95 backdrop-blur-md border-b border-cinereous/25">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-center">
+      <div class="inline-flex items-center rounded-full p-1 bg-blackbean border border-cinereous/55 shadow-sm" role="group" aria-label="Language switcher">
+        <button type="button" id="topLangEn" data-lang="en" class="lang-toggle-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors lang-pill-active">
+          English
+        </button>
+        <button type="button" id="topLangHi" data-lang="hi" class="lang-toggle-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors lang-pill-inactive">
+          हिन्दी
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main centered content container -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-9 pb-14">
+    <!-- Hero & Opening Section -->
+    <section id="introSection" class="text-center space-y-5">
+      <p id="eyebrowText" class="text-xs uppercase tracking-[0.22em] text-olive font-semibold"></p>
+      <div class="space-y-1.5">
+        <h1 id="mainTitle" class="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.1] text-vanilla"></h1>
+        <p id="mainSubtitle" class="font-display italic text-2xl sm:text-3xl font-semibold text-vanilla/90"></p>
+      </div>
+      <p id="builtByLine" class="text-xs sm:text-sm uppercase tracking-[0.18em] text-cinereous font-semibold"></p>
+      <p id="introParagraph" class="max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-vanilla/90"></p>
+
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="randomLetterBtn" class="px-5 py-2.5 rounded-full bg-bloodred text-vanilla text-sm font-semibold hover:bg-olive hover:text-blackbean transition-colors shadow-md">
+          <span id="randomLetterBtnText"></span>
+        </button>
+        <a href="#lettersGridSection" class="px-5 py-2.5 rounded-full bg-vanilla text-blackbean text-sm font-semibold hover:bg-olive transition-colors shadow-md">
+          <span id="browseLettersBtnText"></span>
+        </a>
+      </div>
+
+      <p id="readProgressLabel" class="text-xs sm:text-sm text-cinereous font-medium pt-1"></p>
+    </section>
+
+    <hr class="hairline-rule" />
+
+    <!-- Interactive 13 Windows Night-Sky Scene -->
+    <section id="windowsSceneSection" class="space-y-3">
+      <div id="windowsScene" class="relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden border border-cinereous/45 shadow-2xl select-none">
+        <canvas id="wsCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+        <div id="wsCap" class="pointer-events-none absolute inset-x-4 top-6 text-center font-display text-2xl sm:text-3xl font-semibold text-vanilla drop-shadow"></div>
+      </div>
+      <p id="wsSunNote" class="text-center font-display italic text-base sm:text-lg text-olive tracking-wide pt-1"></p>
+    </section>
+
+    <hr class="hairline-rule" />
+
+    <!-- Thirteen Letters Grid Section -->
+    <section id="lettersGridSection" class="space-y-6">
+      <div class="text-center space-y-2">
+        <h2 id="lettersSectionTitle" class="font-display text-3xl sm:text-4xl font-bold text-vanilla"></h2>
+        <p id="lettersSectionSub" class="text-sm sm:text-base text-cinereous"></p>
+      </div>
+      <div id="lettersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <hr class="hairline-rule" />
+
+    <!-- Verified Support Lines Section -->
+    <section id="helplinesSection" class="space-y-5">
+      <div class="text-center space-y-1.5">
+        <p id="helplinesEyebrow" class="text-xs uppercase tracking-[0.22em] text-olive font-semibold"></p>
+        <h2 id="helplinesHeading" class="font-display text-3xl sm:text-4xl font-bold text-vanilla"></h2>
+      </div>
+      <div class="vanilla-sheet rounded-3xl p-5 sm:p-7">
+        <div id="helplinesList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <hr class="hairline-rule" />
+
+    <!-- A Sealed Note (Private EmailJS Delivery) -->
+    <section id="sealedNoteSection" class="space-y-5">
+      <div class="text-center space-y-2 max-w-2xl mx-auto">
+        <p id="sealedEyebrow" class="text-xs uppercase tracking-[0.22em] text-olive font-semibold"></p>
+        <h2 id="sealedHeading" class="font-display text-3xl sm:text-4xl font-bold text-vanilla"></h2>
+        <p id="sealedIntro" class="text-sm sm:text-base leading-relaxed text-vanilla/90"></p>
+      </div>
+
+      <form id="sealedNoteForm" class="vanilla-sheet rounded-3xl p-5 sm:p-7 space-y-4" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="senderNameInput" id="senderNameLabel" class="block text-xs font-bold uppercase tracking-wider text-blackbean/80"></label>
+            <input type="text" id="senderNameInput" name="senderName" class="w-full rounded-xl bg-white/75 border border-blackbean/25 px-3.5 py-2.5 text-sm text-blackbean focus:outline-none focus:border-bloodred" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="senderEmailInput" id="senderEmailLabel" class="block text-xs font-bold uppercase tracking-wider text-blackbean/80"></label>
+            <input type="email" id="senderEmailInput" name="senderEmail" class="w-full rounded-xl bg-white/75 border border-blackbean/25 px-3.5 py-2.5 text-sm text-blackbean focus:outline-none focus:border-bloodred" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="noteTopicSelect" id="noteTopicLabel" class="block text-xs font-bold uppercase tracking-wider text-blackbean/80"></label>
+          <select id="noteTopicSelect" name="noteTopic" class="w-full rounded-xl bg-white/75 border border-blackbean/25 px-3.5 py-2.5 text-sm text-blackbean focus:outline-none focus:border-bloodred"></select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="noteMessageInput" id="noteMessageLabel" class="block text-xs font-bold uppercase tracking-wider text-blackbean/80"></label>
+          <textarea id="noteMessageInput" name="noteMessage" rows="4" required class="w-full rounded-xl bg-white/75 border border-blackbean/25 px-3.5 py-2.5 text-sm text-blackbean leading-relaxed focus:outline-none focus:border-bloodred"></textarea>
+        </div>
+
+        <div id="sealedStatusMsg" role="status" aria-live="polite" class="hidden rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium"></div>
+
+        <div class="pt-1 flex justify-center">
+          <button type="submit" id="sealSubmitBtn" class="px-6 py-2.5 rounded-full bg-bloodred text-vanilla text-sm font-semibold hover:bg-blackbean transition-colors shadow-md">
+            <span id="sealSubmitBtnText"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <hr class="hairline-rule" />
+
+    <!-- Fresh Pressed-Stationery Connect With Me Section -->
+    <section id="connectSection" class="max-w-xl mx-auto">
+      <div class="connect-stationery-card rounded-3xl px-5 py-7 sm:px-8 sm:py-8 text-center">
+        <span class="connect-watermark-monogram" aria-hidden="true">C</span>
+
+        <div class="relative z-10">
+          <h2 id="connectHeading" class="font-display text-3xl sm:text-4xl font-bold text-blackbean leading-tight"></h2>
+          <p id="connectSubtitle" class="text-sm sm:text-base text-blackbean/80 max-w-md mx-auto mt-2 leading-relaxed"></p>
+
+          <div class="my-5 flex items-center justify-center gap-3" aria-hidden="true">
+            <span class="block w-14 h-px bg-cinereous/45"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-olive"></span>
+            <span class="block w-14 h-px bg-cinereous/45"></span>
+          </div>
+
+          <div class="space-y-3 text-left">
+            <!-- Instagram Row -->
+            <div class="connect-channel-pill rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+              <div class="min-w-0">
+                <p id="igChannelLabel" class="text-[11px] uppercase tracking-[0.18em] font-bold text-blackbean/60"></p>
+                <p class="font-display text-xl sm:text-2xl font-bold text-blackbean whitespace-nowrap">@chiranjeevisahni</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="https://instagram.com/chiranjeevisahni" target="_blank" rel="noopener noreferrer" id="openInstagramBtn" class="px-4 py-1.5 rounded-full bg-bloodred text-vanilla text-xs font-semibold hover:bg-blackbean transition-colors shadow-sm">
+                  <span id="openInstagramText"></span>
+                </a>
+                <button type="button" id="copyInstagramBtn" data-copy-value="chiranjeevisahni" class="px-4 py-1.5 rounded-full bg-blackbean/10 border border-cinereous/45 text-blackbean text-xs font-semibold hover:bg-olive hover:border-olive transition-colors">
+                  <span id="copyInstagramText"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Email Row (Single-Line Guaranteed) -->
+            <div class="connect-channel-pill rounded-2xl px-4 py-3.5 flex flex-col gap-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div class="min-w-0">
+                  <p id="emailChannelLabel" class="text-[11px] uppercase tracking-[0.18em] font-bold text-blackbean/60"></p>
+                  <p class="font-display font-bold text-blackbean single-line-email">chiranjeevikaursahni28@gmail.com</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a href="mailto:chiranjeevikaursahni28@gmail.com" id="openEmailBtn" class="px-4 py-1.5 rounded-full bg-bloodred text-vanilla text-xs font-semibold hover:bg-blackbean transition-colors shadow-sm">
+                    <span id="openEmailText"></span>
+                  </a>
+                  <button type="button" id="copyEmailBtn" data-copy-value="chiranjeevikaursahni28@gmail.com" class="px-4 py-1.5 rounded-full bg-blackbean/10 border border-cinereous/45 text-blackbean text-xs font-semibold hover:bg-olive hover:border-olive transition-colors">
+                    <span id="copyEmailText"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="hairline-rule" />
+
+    <!-- Centered Before You Go Closing & Footer Anchor -->
+    <footer id="beforeYouGoSection" class="text-center space-y-5 max-w-2xl mx-auto pt-1 pb-4">
+      <h2 id="beforeYouGoHeading" class="font-display text-3xl sm:text-4xl font-bold text-vanilla"></h2>
+      <p id="closingPara1" class="text-base leading-relaxed text-vanilla/90"></p>
+      <p id="closingPara2" class="text-base leading-relaxed text-vanilla/90"></p>
+
+      <!-- Keepsake Closing Signature Plaque -->
+      <div class="pt-3 pb-2 flex justify-center">
+        <div class="signature-keepsake-plaque">
+          <div class="flex items-center gap-3 mb-2" aria-hidden="true">
+            <span class="block w-10 h-px bg-gradient-to-r from-transparent to-olive/70"></span>
+            <span class="signature-mini-seal">
+              <span class="font-display italic font-bold text-sm text-vanilla leading-none">C</span>
+            </span>
+            <span class="block w-10 h-px bg-gradient-to-l from-transparent to-olive/70"></span>
+          </div>
+          <p id="closingLovePrefix" class="font-display italic text-xl sm:text-2xl text-olive tracking-wide"></p>
+          <p id="closingSignatureName" class="font-display italic text-3xl sm:text-4xl font-bold text-vanilla tracking-wide mt-0.5"></p>
+          <div class="flex items-center gap-2 mt-2.5" aria-hidden="true">
+            <span class="block w-14 h-px bg-gradient-to-r from-transparent via-cinereous/60 to-transparent"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-cinereous/30 space-y-4">
+        <p id="bottomBookTitle" class="font-display text-xl sm:text-2xl font-semibold text-vanilla"></p>
+        <div class="inline-flex items-center rounded-full p-1 bg-blackbean border border-cinereous/55" role="group" aria-label="Bottom language switcher">
+          <button type="button" id="bottomLangEn" data-lang="en" class="lang-toggle-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors lang-pill-active">
+            English
+          </button>
+          <button type="button" id="bottomLangHi" data-lang="hi" class="lang-toggle-btn px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors lang-pill-inactive">
+            हिन्दी
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Letter Reader Modal -->
+  <div id="letterModal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalLetterTitle">
+    <div id="letterModalSheet" class="vanilla-sheet w-full max-w-2xl max-h-[88vh] rounded-3xl overflow-hidden flex flex-col">
+      <div class="px-5 sm:px-7 py-4 border-b border-blackbean/15 flex items-center justify-between gap-3 bg-vanilla">
+        <div>
+          <p id="modalLetterNumber" class="text-xs uppercase tracking-[0.2em] font-bold text-bloodred"></p>
+          <h3 id="modalLetterTitle" class="font-display text-2xl sm:text-3xl font-bold text-blackbean leading-tight"></h3>
+        </div>
+        <button type="button" id="closeLetterModalBtn" class="shrink-0 px-3.5 py-1.5 rounded-full bg-blackbean text-vanilla text-xs font-semibold hover:bg-bloodred transition-colors">
+          <span id="closeLetterBtnText"></span>
+        </button>
+      </div>
+
+      <div id="modalLetterBody" class="vanilla-scroll px-5 sm:px-7 py-6 overflow-y-auto space-y-6"></div>
+
+      <div class="px-5 sm:px-7 py-4 border-t border-blackbean/15 bg-vanilla flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="prevLetterBtn" class="px-4 py-2 rounded-full border border-blackbean/30 text-blackbean text-xs sm:text-sm font-semibold hover:bg-blackbean/10 transition-colors">
+          <span id="prevLetterBtnText"></span>
+        </button>
+        <button type="button" id="markReadToggleBtn" class="px-4 py-2 rounded-full bg-olive/35 border border-olive text-blackbean text-xs sm:text-sm font-semibold hover:bg-olive transition-colors">
+          <span id="markReadBtnText"></span>
+        </button>
+        <button type="button" id="nextLetterBtn" class="px-4 py-2 rounded-full bg-blackbean text-vanilla text-xs sm:text-sm font-semibold hover:bg-bloodred transition-colors">
+          <span id="nextLetterBtnText"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13 Windows Canvas Controller -->
+  <script>
+    (function () {
+      var cv, cap, ctx, W, H, dpr, off = 0, drag = false, moved = 0, lx = 0, prog = 0, target = 0, hits = [], t0 = 0, opened = {}, count = 0;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var stars = [];
+      for (var s = 0; s < 80; s++) stars.push({ x: Math.random(), y: Math.random() * 0.55, r: Math.random() * 1.2 + 0.3, p: Math.random() * 6 });
+
+      function size() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = cv.clientWidth;
+        H = cv.clientHeight;
+        cv.width = W * dpr;
+        cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function mix(a, b, t) {
+        return [
+          Math.round(a[0] + (b[0] - a[0]) * t),
+          Math.round(a[1] + (b[1] - a[1]) * t),
+          Math.round(a[2] + (b[2] - a[2]) * t)
+        ];
+      }
+      function rgb(c) {
+        return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+      }
+      function hy(x, base, amp, f, sp) {
+        var w = x + off * sp;
+        return base - amp * (Math.sin(w * f) + 0.5 * Math.sin(w * f * 2.3 + 1));
+      }
+      function hill(base, amp, f, sp, col) {
+        ctx.beginPath();
+        ctx.moveTo(0, H + 10);
+        for (var x = 0; x <= W + 8; x += 8) ctx.lineTo(x, hy(x, base, amp, f, sp));
+        ctx.lineTo(W, H + 10);
+        ctx.closePath();
+        ctx.fillStyle = col;
+        ctx.fill();
+      }
+
+      function caption() {
+        if (!cap) return;
+        var hi = (typeof langMode !== 'undefined' && langMode === 'hi');
+        var big = '', small = '';
+        var subWeight = '400';
+        var subStyle = 'italic';
+        var subColor = '#9C8782';
+        var subShadow = 'none';
+
+        if (count === 0) {
+          big = hi ? 'रात के 2 बजे हैं। कहीं एक खिड़की आपके लिए जल रही है।' : 'It’s 2 AM. Somewhere, a window is lit for you.';
+          small = hi ? 'किसी एक को छुएँ। इधर उधर देखने के लिए खींचें।' : 'Tap one. Drag to look around.';
+        } else if (count < 13) {
+          big = hi ? count + ' / 13 खिड़कियाँ खुलीं।' : count + ' of 13 windows opened.';
+          small = hi ? 'कोई क्रम नहीं। कोई जल्दी नहीं। आसमान बदल रहा है।' : 'No order. No rush. The sky is already changing.';
+        } else {
+          big = hi ? 'सुबह हो गई।' : 'Morning.';
+          small = hi ? 'आपने इसे पार कर लिया।' : 'You got through it.';
+          subWeight = '700';
+          subStyle = 'normal';
+          subColor = '#F3E5C8';
+          subShadow = '0 2px 12px rgba(27, 15, 10, 0.92), 0 0 22px rgba(27, 15, 10, 0.72)';
+        }
+
+        cap.innerHTML = big + '<div style="margin-top:8px;font-size:.62em;font-style:' + subStyle + ';font-weight:' + subWeight + ';color:' + subColor + ';text-shadow:' + subShadow + '">' + small + '</div>';
+      }
+
+      function sync() {
+        if (!cv || typeof loadReadLetters !== 'function' || typeof LETTERS === 'undefined') return;
+        var set = loadReadLetters();
+        opened = {};
+        count = 0;
+        LETTERS.forEach(function (l, i) {
+          if (set.has(l.id)) {
+            opened[i] = true;
+            count++;
+          }
+        });
+        target = count / 13;
+        caption();
+        if (typeof updateSunNote === 'function') updateSunNote(count);
+      }
+      window.windowsSceneSync = sync;
+
+      function frame(t) {
+        var dt = Math.min(t - t0, 50);
+        t0 = t;
+        if (!drag) off += dt * (reduce ? 0.004 : 0.032);
+        prog += (target - prog) * 0.025;
+        var p = prog;
+        hits = [];
+        ctx.save();
+        ctx.translate(0, reduce ? 0 : Math.sin(t / 1100) * 1.4);
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, rgb(mix([27, 15, 10], [156, 135, 130], p)));
+        g.addColorStop(1, rgb(mix([58, 32, 24], [236, 196, 160], p)));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, -6, W, H + 12);
+
+        for (var i = 0; i < stars.length; i++) {
+          var st = stars[i];
+          var a = (1 - p * 1.35) * (0.55 + 0.45 * Math.sin(t / 800 + st.p));
+          if (a > 0) {
+            ctx.fillStyle = 'rgba(243,229,200,' + a + ')';
+            ctx.beginPath();
+            ctx.arc(st.x * W, st.y * H, st.r, 0, 6.3);
+            ctx.fill();
+          }
+        }
+
+        var sx = W * 0.72, sy = H * 0.78 - p * H * 0.28, sr = Math.min(W, H) * 0.22;
+        var sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 2);
+        sg.addColorStop(0, 'rgba(243,229,200,' + (0.95 * p) + ')');
+        sg.addColorStop(0.3, 'rgba(185,28,28,' + (0.5 * p) + ')');
+        sg.addColorStop(1, 'rgba(185,28,28,0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, W, H);
+
+        hill(H * 0.62, 26, 0.006, 0.2, rgb(mix([46, 30, 24], [128, 108, 100], p)));
+        hill(H * 0.74, 20, 0.009, 0.6, rgb(mix([30, 34, 18], [92, 102, 64], p)));
+
+        var Wd = 13 * 280, base = H * 0.74;
+        for (var k = 0; k < 13; k++) {
+          var X = (((k * 280 + 140 - off * 0.6) % Wd) + Wd) % Wd - 140;
+          if (X < -70 || X > W + 70) continue;
+          var Y = hy(X, base, 20, 0.009, 0.6) + 4, on = opened[k];
+          var lit = on ? 1 : 0.6 + 0.2 * Math.sin(t / 520 + k * 1.7);
+          var hg = ctx.createRadialGradient(X, Y - 14, 2, X, Y - 14, on ? 54 : 36);
+          hg.addColorStop(0, 'rgba(243,229,200,' + (0.5 * lit) + ')');
+          hg.addColorStop(1, 'rgba(243,229,200,0)');
+          ctx.fillStyle = hg;
+          ctx.fillRect(X - 60, Y - 70, 120, 110);
+          ctx.fillStyle = rgb(mix([16, 9, 7], [44, 28, 22], p));
+          ctx.fillRect(X - 17, Y - 26, 34, 28);
+          ctx.beginPath();
+          ctx.moveTo(X - 22, Y - 26);
+          ctx.lineTo(X, Y - 42);
+          ctx.lineTo(X + 22, Y - 26);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = 'rgba(243,229,200,' + Math.min(1, lit) + ')';
+          ctx.fillRect(X - 6, Y - 20, 12, 11);
+          hits.push({ i: k, x: X - 34, y: Y - 58, w: 68, h: 84 });
+        }
+
+        hill(H * 0.86, 16, 0.012, 1.3, rgb(mix([13, 8, 6], [34, 22, 16], p)));
+        ctx.restore();
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        cv = document.getElementById('wsCanvas');
+        cap = document.getElementById('wsCap');
+        if (!cv) return;
+        ctx = cv.getContext('2d');
+        size();
+        window.addEventListener('resize', size);
+        cv.addEventListener('pointerdown', function (e) {
+          drag = true;
+          moved = 0;
+          lx = e.clientX;
+          cv.setPointerCapture(e.pointerId);
+        });
+        cv.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          var dx = e.clientX - lx;
+          lx = e.clientX;
+          moved += Math.abs(dx);
+          off -= dx;
+        });
+        cv.addEventListener('pointerup', function (e) {
+          drag = false;
+          if (moved > 6) return;
+          var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          for (var j = 0; j < hits.length; j++) {
+            var h = hits[j];
+            if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) {
+              if (typeof openLetterByIndex === 'function') openLetterByIndex(h.i);
+              return;
+            }
+          }
+        });
+        sync();
+        requestAnimationFrame(frame);
+      });
+    })();
+  </script>
+
+  <!-- Main Application Script -->
+  <script>
+    /* Runtime sanitizer guaranteeing zero emojis and zero visible hyphens or dashes in displayed copy */
+    function sanitizeVisibleText(str) {
+      if (!str) return '';
+      let out = String(str);
+      out = out.replace(/([\p{L}\p{N}])[\u002D\u2010\u2011\u2012\u2013\u2014\u2015\u2212]([\p{L}\p{N}])/gu, '$1 $2');
+      out = out.replace(/[\u002D\u2010\u2011\u2012\u2013\u2014\u2015\u2212•|]/g, ' ');
+      try {
+        out = out.replace(/\p{Extended_Pictographic}/gu, '');
+      } catch (e) {
+        out = out.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '');
+      }
+      out = out.replace(/\s{2,}/g, ' ').trim();
+      return out;
+    }
+
+    function setCleanText(el, text) {
+      if (!el) return;
+      el.textContent = sanitizeVisibleText(text);
+    }
+
+    let langMode = 'en';
+    let currentLetterIndex = 0;
+
+    const READ_STORAGE_KEY = 'htgti_read_letters_v1';
+    const EMAILJS_SERVICE_ID = 'service_odt1e9s';
+    const EMAILJS_TEMPLATE_ID = 'template_8a7dot9';
+    const EMAILJS_PUBLIC_KEY = 'HhuX6BH5BX4vQ9UNO';
+
+    function loadReadLetters() {
+      try {
+        const raw = localStorage.getItem(READ_STORAGE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveReadLetter(id) {
+      try {
+        const set = loadReadLetters();
+        set.add(id);
+        localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(Array.from(set)));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function toggleReadLetter(id) {
+      try {
+        const set = loadReadLetters();
+        if (set.has(id)) {
+          set.delete(id);
+        } else {
+          set.add(id);
+        }
+        localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(Array.from(set)));
+        return set.has(id);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const COPY = {
+      en: {
+        eyebrow: 'Thirteen Letters',
+        mainTitle: 'How to Get Through It',
+        mainSubtitle: 'Letters From Someone Who’s Been There',
+        builtByLine: 'Built for you by Chiranjeevi Kaur Sahni',
+        introParagraph: 'Consider this a quiet room with good lighting and zero pressure to perform. Built for you by Chiranjeevi, these thirteen letters trade textbook jargon for honest, unhurried words, the kind that feel like someone sat down beside you. Pour yourself something warm, choose the letter that sounds like your day, and stay as long as you need.',
+        randomLetterBtn: 'Pick a Random Letter',
+        browseLettersBtn: 'Browse All 13 Letters',
+        readCount: (n) => `${n} of 13 letters opened`,
+        sunBefore: 'Open all 13 windows, and the sun will finally rise.',
+        sunAfter: 'You opened every window. Here is your sun.',
+        lettersSectionTitle: 'The Thirteen Letters',
+        lettersSectionSub: 'Tap any letter that matches where you are right now.',
+        openLetterCta: 'Read Letter',
+        openedBadge: 'Opened',
+        unopenedBadge: 'Unopened',
+        sec1: '1. The Letter',
+        sec2: '2. Understanding What You’re Feeling',
+        sec3: '3. One Thing to Try',
+        sec4: '4. A Gentle Step for Your Body',
+        closeBtn: 'Close',
+        prevLetter: 'Previous',
+        nextLetter: 'Next',
+        markAsRead: 'Mark as Read',
+        markedAsRead: 'Read',
+        helplinesEyebrow: 'Support & Helplines',
+        helplinesHeading: 'Verified Support Lines',
+        sealedEyebrow: 'Private Note',
+        sealedHeading: 'A Sealed Note',
+        sealedIntro: 'Leave a quiet note whenever words feel easier to write than hold alone. Whether it’s something you’d like to share or feedback about your experience here, your words will be received privately by Chiranjeevi, with care.',
+        senderNameLabel: 'Your Name (Optional)',
+        senderEmailLabel: 'Your Email (For Reply, Optional)',
+        noteTopicLabel: 'Topic (Optional)',
+        noteTopics: [
+          'A quiet note to share',
+          'Feedback about my experience here',
+          'A letter that resonated with me',
+          'Something on my mind today',
+        ],
+        noteMessageLabel: 'Your Note',
+        sealSubmitBtn: 'Seal and Send',
+        sealSendingBtn: 'Sealing Note...',
+        noteSentEmailJs: 'Your note has been sealed and delivered quietly to Chiranjeevi.',
+        noteSendError: 'We could not send your sealed note right now. Please check your internet connection and try again.',
+        noteEmptyError: 'Please write a short note before sealing.',
+        actionCall: 'Call',
+        actionOpen: 'Open',
+        actionFind: 'Find',
+        connectHeading: 'Connect With Me',
+        connectSubtitle: 'Should you wish to get in touch, you can find me here.',
+        igChannelLabel: 'Instagram',
+        emailChannelLabel: 'Email',
+        openBtnLabel: 'Open',
+        copyBtnLabel: 'Copy',
+        copiedBtnLabel: 'Copied',
+        beforeYouGoHeading: 'Before You Go',
+        closingPara1: 'If something in these letters resonated with you, if you found a little of your own experience in these words, or felt even a little more understood, I’m glad. That is all I could have hoped for.',
+        closingPara2: 'You don’t have to make sense of everything today. Some parts of being human are complicated, some feelings take time to understand, and not every experience comes with an explanation. I hope you allow yourself the space to be a work in progress.',
+        closingLovePrefix: 'With love,',
+        closingSignatureName: 'Chiranjeevi',
+        bottomBookTitle: 'How to Get Through It: Letters From Someone Who’s Been There',
+      },
+      hi: {
+        eyebrow: 'तेरह पत्र',
+        mainTitle: 'How to Get Through It',
+        mainSubtitle: 'Letters From Someone Who’s Been There',
+        builtByLine: 'आपके लिए चिरंजीवी कौर साहनी द्वारा निर्मित',
+        introParagraph: 'इसे एक शांत कमरे की तरह मानें जहाँ रोशनी अच्छी है और खुद को साबित करने का कोई दबाव नहीं है। आपके लिए चिरंजीवी द्वारा रचे गए ये तेरह पत्र किताबी भाषा के बजाय सच्चे और ठहरे हुए शब्दों में बात करते हैं, ठीक वैसे जैसे कोई आपके पास आकर बैठ गया हो। अपने लिए कुछ गरम उँडेलें, आज के आपके दिन जैसा लगने वाला पत्र चुनें, और जितनी देर चाहें यहाँ ठहरें।',
+        randomLetterBtn: 'कोई एक पत्र चुनें',
+        browseLettersBtn: 'सभी 13 पत्र देखें',
+        readCount: (n) => `13 में से ${n} पत्र खुले`,
+        sunBefore: 'सभी 13 खिड़कियाँ खोलिए, और सूरज आख़िरकार निकल आएगा।',
+        sunAfter: 'आपने हर खिड़की खोल दी। यह रहा आपका सूरज।',
+        lettersSectionTitle: 'तेरह पत्र',
+        lettersSectionSub: 'जो पत्र आज आपकी स्थिति के करीब लगे, उसे खोलें।',
+        openLetterCta: 'पत्र पढ़ें',
+        openedBadge: 'पढ़ा गया',
+        unopenedBadge: 'नया',
+        sec1: '1. पत्र',
+        sec2: '2. आप जो महसूस कर रहे हैं उसे समझना',
+        sec3: '3. आज़माने योग्य एक बात',
+        sec4: '4. अपने शरीर के लिए एक सौम्य कदम',
+        closeBtn: 'बंद करें',
+        prevLetter: 'पिछला',
+        nextLetter: 'अगला',
+        markAsRead: 'पढ़ा हुआ चिह्नित करें',
+        markedAsRead: 'पढ़ा गया',
+        helplinesEyebrow: 'सहायता सूची',
+        helplinesHeading: 'सहायता सेवाएँ',
+        sealedEyebrow: 'निजी चिट्ठी',
+        sealedHeading: 'एक मुहरबंद चिट्ठी',
+        sealedIntro: 'जब शब्द अकेले संभालने से ज़्यादा लिखना आसान लगें, तो यहाँ एक शांत चिट्ठी छोड़ दें। चाहे आप कुछ साझा करना चाहें या यहाँ के अपने अनुभव के बारे में कुछ बताना चाहें, आपके शब्द चिरंजीवी तक निजी तौर पर और पूरी संवेदनशीलता के साथ पहुँचेंगे।',
+        senderNameLabel: 'आपका नाम (वैकल्पिक)',
+        senderEmailLabel: 'आपका ईमेल (जवाब के लिए, वैकल्पिक)',
+        noteTopicLabel: 'विषय (वैकल्पिक)',
+        noteTopics: [
+          'साझा करने के लिए एक शांत बात',
+          'यहाँ के अनुभव के बारे में प्रतिक्रिया',
+          'एक पत्र जो मेरे मन को छू गया',
+          'आज मन में चल रही कोई बात',
+        ],
+        noteMessageLabel: 'आपका संदेश',
+        sealSubmitBtn: 'मुहरबंद करें और भेजें',
+        sealSendingBtn: 'चिट्ठी भेजी जा रही है...',
+        noteSentEmailJs: 'आपकी चिट्ठी मुहरबंद होकर चिरंजीवी तक सुरक्षित पहुँच गई है।',
+        noteSendError: 'अभी आपकी चिट्ठी भेजी नहीं जा सकी। कृपया अपना इंटरनेट कनेक्शन जाँचें और पुनः प्रयास करें।',
+        noteEmptyError: 'मुहरबंद करने से पहले कृपया थोड़ा सा संदेश लिखें।',
+        actionCall: 'कॉल करें',
+        actionOpen: 'खोलें',
+        actionFind: 'खोजें',
+        connectHeading: 'मुझसे जुड़ें',
+        connectSubtitle: 'यदि आप संपर्क करना चाहें, तो आप मुझे यहाँ पा सकते हैं।',
+        igChannelLabel: 'इंस्टाग्राम',
+        emailChannelLabel: 'ईमेल',
+        openBtnLabel: 'खोलें',
+        copyBtnLabel: 'कॉपी करें',
+        copiedBtnLabel: 'कॉपी हो गया',
+        beforeYouGoHeading: 'जाने से पहले',
+        closingPara1: 'यदि इन पत्रों की कोई बात आपसे जुड़ी हो, यदि इन शब्दों में आपको अपना थोड़ा सा अनुभव दिखा हो, या आप थोड़ा सा भी अधिक समझे गए महसूस करें, तो मुझे खुशी है। मैं बस यही आशा कर सकती थी।',
+        closingPara2: 'आज आपको हर बात का अर्थ समझने की ज़रूरत नहीं है। इंसान होने के कुछ हिस्से जटिल होते हैं, कुछ भावनाओं को समझने में समय लगता है, और हर अनुभव के साथ कोई स्पष्टीकरण नहीं आता। मैं आशा करती हूँ कि आप खुद को एक निरंतर बनती हुई यात्रा होने की जगह देंगी।',
+        closingLovePrefix: 'With love,',
+        closingSignatureName: 'Chiranjeevi',
+        bottomBookTitle: 'How to Get Through It: Letters From Someone Who’s Been There',
+      },
+    };
+
+    const LETTERS = [
+      {
+        id: 'letter-1',
+        num: '01',
+        titleEn: 'When You Feel Invisible',
+        titleHi: 'जब आप खुद को अदृश्य महसूस करें',
+        p1En: 'There is a quiet ache in feeling like you are standing in a crowded room yet nobody truly sees you. You show up, you smile, you answer when people call your name, and still it feels as though you are fading into the background of your own life. Being invisible does not mean you stop mattering or that your presence has no weight. Sometimes people are simply wrapped up in their own noise, and sometimes you have been hiding your real self just to keep things easy. You do not have to shrink or shout to earn space in the world; your quiet presence already carries value.',
+        p2En: 'Feeling overlooked often leaves you questioning whether you are asking for too much or whether you simply do not fit in. When that goes on for a while, it is easy to start feeling like a ghost around people who are supposed to know you. Notice whether you have been holding back your honest thoughts out of fear of being a bother, because speaking even a small truth out loud can break that feeling of disappearing.',
+        p3En: 'Pick one person who feels safe enough and share one real thing on your mind today, even if it feels ordinary. You do not need a dramatic speech to be seen; starting with one honest sentence is enough to remind yourself that your voice belongs here too.',
+        p4En: 'Place one hand lightly over your collarbone and feel the steady rhythm of your pulse beneath your fingertips for half a minute. Let that quiet beat remind you that you are real, present, and right here in your body.',
+        p1Hi: 'भीड़ भरे कमरे में खड़े होकर भी यह महसूस करना कि कोई आपको सचमुच देख नहीं रहा है, एक शांत सी टीस देता है। आप वहाँ होते हैं, मुस्कुराते हैं, नाम पुकारे जाने पर जवाब देते हैं, और फिर भी लगता है जैसे आप अपनी ही ज़िंदगी के पीछे धुँधले पड़ रहे हैं। अदृश्य महसूस करने का यह मतलब नहीं है कि आपका महत्व खत्म हो गया या आपकी मौजूदगी का कोई वज़न नहीं है। कई बार लोग बस अपने ही शोर में उलझे होते हैं, और कई बार आप चीज़ों को आसान रखने के लिए अपना असली रूप छिपा लेते हैं। दुनिया में जगह बनाने के लिए आपको न तो सिकुड़ने की ज़रूरत है और न ही चिल्लाने की; आपकी शांत मौजूदगी में पहले से ही मूल्य है।',
+        p2Hi: 'अनदेखा महसूस करने पर अक्सर यह सवाल मन में उठता है कि क्या आप बहुत ज़्यादा माँग रहे हैं या फिर आप कहीं फिट नहीं बैठते। जब यह लंबे समय तक चलता है, तो उन लोगों के बीच भी परछाईं जैसा लगने लगता है जिन्हें आपको जानना चाहिए। यह देखें कि कहीं आप किसी को परेशान करने के डर से अपनी सच्ची बातें रोक तो नहीं रहे, क्योंकि एक छोटी सी सच्चाई भी ज़ोर से कह देना गायब होने के इस अहसास को तोड़ सकता है।',
+        p3Hi: 'आज किसी ऐसे व्यक्ति को चुनें जो आपको काफी सुरक्षित लगे और उनके साथ अपने मन की एक सच्ची बात साझा करें, भले ही वह साधारण क्यों न लगे। देखे जाने के लिए किसी बड़े भाषण की ज़रूरत नहीं है; एक ईमानदार वाक्य से शुरुआत करना भी खुद को यह याद दिलाने के लिए काफी है कि आपकी आवाज़ भी यहाँ मायने रखती है।',
+        p4Hi: 'अपनी हँसली के पास एक हाथ हल्के से रखें और आधे मिनट तक उँगलियों के नीचे अपनी नब्ज़ की स्थिर धड़कन को महसूस करें। उस शांत धड़कन को यह याद दिलाने दें कि आप वास्तविक हैं, मौजूद हैं, और बिल्कुल अपने शरीर में हैं।',
+      },
+      {
+        id: 'letter-2',
+        num: '02',
+        titleEn: 'When You Feel Like Nobody Understands You',
+        titleHi: 'जब आपको लगे कि कोई आपको समझ नहीं रहा',
+        p1En: 'It can feel deeply isolating when you try to explain what is happening inside you and the words come back flattened or misunderstood. You might hear responses that miss the point completely, or feel like people expect you to wrap complex feelings into neat little boxes. Being hard to put into simple words does not mean what you feel is imaginary or wrong. Everyone carries inner weather that looks different from the outside, and not being understood in one moment does not mean you will never find people who get it.',
+        p2En: 'When someone responds with quick fixes or misses the emotional weight of what you said, frustration and loneliness often follow right behind. It makes you want to stop trying to explain yourself altogether. Still, clarity often comes slowly, and sometimes finding the right words for yourself first makes it easier to share what truly matters without needing everyone around you to immediately agree.',
+        p3En: 'Write down three sentences starting with "What I really mean is" without editing yourself for anyone else. Keep the page just for you so you can hear your own truth clearly before deciding whether to share any of it with someone else.',
+        p4En: 'Put on your favorite song in your earphones, close your bedroom door, and sway or move freely for three minutes where nobody is watching or expecting anything from you. Letting your body move without explaining a single word shakes off the frustration of trying to be understood.',
+        p1Hi: 'जब आप अपने भीतर चल रही बातों को समझाने की कोशिश करते हैं और शब्द सपाट या गलत समझे हुए बनकर लौटते हैं, तो यह गहरा अकेलापन दे सकता है। आपको ऐसे जवाब मिल सकते हैं जो मूल बात को पूरी तरह चूक जाते हैं, या ऐसा लग सकता है कि लोग चाहते हैं आप जटिल भावनाओं को छोटे और सलीकेदार डिब्बों में समेट दें। सरल शब्दों में कह पाना कठिन होने का यह मतलब नहीं है कि आप जो महसूस कर रहे हैं वह काल्पनिक या गलत है। हर किसी के भीतर अपना मौसम होता है जो बाहर से अलग दिखता है, और एक पल में न समझे जाने का यह अर्थ नहीं है कि आपको कभी समझने वाले लोग नहीं मिलेंगे।',
+        p2Hi: 'जब कोई जल्दी से समाधान थमा देता है या आपकी कही बात के भावनात्मक वज़न को नहीं समझ पाता, तो उसके पीछे अक्सर झुँझलाहट और अकेलापन आता है। इससे मन करता है कि खुद को समझाना ही हमेशा के लिए बंद कर दिया जाए। फिर भी स्पष्टता अक्सर धीरे आती है, और पहले खुद के लिए सही शब्द खोज लेना यह आसान बना देता है कि आप जो वास्तव में ज़रूरी है उसे साझा कर सकें, बिना हर किसी से तुरंत सहमति की उम्मीद रखे।',
+        p3Hi: '"मेरा असल मतलब यह है" से शुरू होने वाले तीन वाक्य लिखें, बिना किसी और के लिए खुद को काँट छाँट किए। यह पन्ना सिर्फ अपने लिए रखें ताकि किसी से कुछ साझा करने का फैसला करने से पहले आप अपनी सच्चाई को साफ सुन सकें।',
+        p4Hi: 'ईयरफ़ोन में अपना पसंदीदा गाना लगाएँ, कमरे का दरवाज़ा बंद करें, और तीन मिनट तक बिना किसी रोक टोक के झूलें या स्वतंत्र रूप से हिलें डुलें जहाँ कोई देख नहीं रहा और कोई अपेक्षा नहीं है। एक भी शब्द समझाए बिना शरीर को हिलने देना, समझे जाने की कोशिश की झुँझलाहट को उतार देता है।',
+      },
+      {
+        id: 'letter-3',
+        num: '03',
+        titleEn: 'When You’re Exhausted by Pretending You’re Fine',
+        titleHi: 'जब ठीक होने का नाटक करते करते आप थक जाएँ',
+        p1En: 'Saying "I am good" or "I am fine" on autopilot takes more energy than people realize when your chest feels heavy underneath. You put on the familiar expression so nobody worries, so nobody asks too many questions, and so the day keeps moving without friction. Yet keeping up a mask all day long leaves you worn out by the time evening arrives. You do not have to carry a permanent smile just to make other people comfortable. It is okay to let the mask slip in safe spaces and admit that today is heavy.',
+        p2En: 'Pretending to be okay often grows out of care for others or a habit of not wanting to be a burden. Over time, though, holding back every real emotion creates a quiet tug of war inside you that drains your energy faster than the situation itself. Letting yourself be honest in small ways is not weakness; it is relief.',
+        p3En: 'Choose one safe person or journal page today and drop the automatic "I am fine" answer. Say honestly what feels tiring right now, even if you keep it brief and simple.',
+        p4En: 'Let your jaw drop slightly apart, unhinge your teeth, and massage the soft spots right behind your earlobes with your fingertips. Releasing tension where you hold stress quietly gives your face and neck a chance to soften.',
+        p1Hi: 'जब भीतर सीना भारी लग रहा हो, तब आदतन "मैं ठीक हूँ" या "सब बढ़िया है" कहने में जितनी ऊर्जा लगती है, उसका अंदाज़ा लोगों को कम ही होता है। आप वही जाना पहचाना भाव चेहरे पर ओढ़ लेते हैं ताकि कोई चिंता न करे, कोई बहुत सारे सवाल न पूछे, और दिन बिना किसी रुकावट के चलता रहे। फिर भी दिन भर मुखौटा पहने रखने से शाम होते होते आप भीतर से निढाल हो जाते हैं। दूसरों को सहज रखने के लिए आपको हर वक्त मुस्कुराने का बोझ उठाने की ज़रूरत नहीं है। सुरक्षित जगहों पर मुखौटा उतार देना और यह मान लेना ठीक है कि आज का दिन भारी है।',
+        p2Hi: 'ठीक होने का दिखावा अक्सर दूसरों की परवाह से या बोझ न बनने की आदत से पैदा होता है। मगर समय के साथ हर सच्ची भावना को भीतर रोकते रहना आपके अंदर एक शांत खींचतान पैदा करता है, जो स्थिति से भी तेज़ आपकी ऊर्जा सोख लेती है। छोटे छोटे तरीकों से खुद के प्रति ईमानदार होना कमज़ोरी नहीं है; यह राहत है।',
+        p3Hi: 'आज किसी एक सुरक्षित व्यक्ति या अपनी डायरी के पन्ने को चुनें और आदतन "मैं ठीक हूँ" वाला जवाब छोड़ दें। ईमानदारी से कहें कि अभी क्या थकाने वाला लग रहा है, भले ही उसे छोटा और सरल रखें।',
+        p4Hi: 'अपना जबड़ा थोड़ा ढीला छोड़ें, दाँतों के बीच हल्की जगह दें, और उँगलियों के पोरों से कान की लौ के ठीक पीछे की नरम जगह को धीरे धीरे सहलाएँ। जहाँ आप चुपचाप तनाव रोकते हैं वहाँ की जकड़न ढीली करने से चेहरे और गर्दन को नरम पड़ने का मौका मिलता है।',
+      },
+      {
+        id: 'letter-4',
+        num: '04',
+        titleEn: 'When You’re Grieving Someone You Lost',
+        titleHi: 'जब आप किसी अपने को खोने का शोक मना रहे हों',
+        p1En: 'Losing someone who mattered deeply changes the shape of ordinary days in ways nobody can neatly map out. At first the shock or sadness can feel all consuming, and then later, when everyone else moves back into routine, waves of grief can surprise you out of nowhere. Grief is not a straight line with a neat finish date, and loving someone who is gone does not mean you have to freeze your whole life in place. You can carry their memory with tenderness while still allowing yourself moments of warmth, laughter, and forward movement.',
+        p2En: 'Missing someone you love can bring waves of sorrow, anger, guilt, or sudden numbness, sometimes all in the same week. None of those reactions mean you are grieving the wrong way. Love does not end when someone passes; it simply changes form and stays woven into who you are.',
+        p3En: 'Set aside a quiet moment to honor one small memory or habit that reminds you of them with warmth rather than only pain. Pair that memory with one gentle action for your own day so grief and life can sit side by side without erasing each other.',
+        p4En: 'Wrap both hands around a warm mug of chai, coffee, or soup, or pull a soft blanket up over your shoulders and sit quietly for a few minutes. Let that simple warmth give your body a feeling of comfort and shelter while you hold heavy memories.',
+        p1Hi: 'जिस व्यक्ति का आपके जीवन में गहरा महत्व रहा हो, उसे खो देना साधारण दिनों का रूप ऐसे बदल देता है जिसका कोई साफ नक्शा नहीं खींच सकता। शुरुआत में सदमा या उदासी सब कुछ घेर लेने वाली लग सकती है, और बाद में जब बाकी लोग अपनी रोज़मर्रा की दिनचर्या में लौट जाते हैं, तब शोक की लहरें अचानक आपको चौंका सकती हैं। शोक कोई सीधी रेखा नहीं है जिसकी कोई तय समाप्ति तारीख हो, और जो चला गया है उससे प्रेम करने का यह मतलब नहीं है कि आप अपनी पूरी ज़िंदगी को वहीं रोक दें। आप उनकी याद को कोमलता से साथ रख सकते हैं और फिर भी खुद को गर्माहट, हँसी और आगे बढ़ने के पल दे सकते हैं।',
+        p2Hi: 'अपने प्रिय को याद करने से दुख, गुस्सा, अपराधबोध या अचानक सुन्न हो जाने की लहरें उठ सकती हैं, कभी कभी एक ही हफ्ते में ये सब। इनमें से किसी भी भाव का यह अर्थ नहीं है कि आप गलत तरीके से शोक मना रहे हैं। किसी के चले जाने से प्रेम खत्म नहीं होता; वह बस अपना रूप बदल लेता है और आपके व्यक्तित्व में बुना रह जाता है।',
+        p3Hi: 'किसी एक छोटी सी याद या आदत को आदर देने के लिए एक शांत पल निकालें, जो केवल दर्द के बजाय गर्माहट से उनकी याद दिलाए। उस याद के साथ अपने दिन के लिए एक सौम्य काम जोड़ें ताकि शोक और जीवन एक दूसरे को मिटाए बिना साथ साथ रह सकें।',
+        p4Hi: 'चाय, कॉफ़ी या सूप के गरम कप को दोनों हाथों में थामें, या कंधों पर एक नरम चादर ओढ़कर कुछ मिनट शांत बैठें। भारी यादों को संभालते हुए उस साधारण सी गर्माहट को अपने शरीर को आराम और आश्रय का अहसास देने दें।',
+      },
+      {
+        id: 'letter-5',
+        num: '05',
+        titleEn: 'After a Breakup',
+        titleHi: 'ब्रेकअप के बाद',
+        p1En: 'After a breakup, the emptiness can hit harder than you ever expected. When you have been deeply attached to someone, you do not just lose a person; you lose a teammate, a daily habit of texts and calls, and a future you had already started picturing together. Suddenly the ordinary hours of the day feel strangely hollow, and it can break your heart all over again each morning when you remember they are no longer part of your life. Yet even when this person has walked away, you still have yourself, and the love and care you were pouring into the relationship belong to you now. Sitting honestly with your feelings, stepping back from painful reminders, and leaning on people who truly care for you is how you protect your heart while you slowly come back to yourself.',
+        p2En: 'A close relationship wires itself into your daily routine and emotional safety, so when it ends, your mind experiences a sudden drop in familiarity and connection. Repeatedly scrolling through old texts or photos keeps reopening that emotional wound and prevents your mind from accepting that the chapter has closed. Raw loneliness can also leave you vulnerable around new people who may not have your best interests at heart, whereas pouring that energy into trusted friends, family, and your own care gives you steady ground to heal without rushing into a rebound.',
+        p3En: 'Give yourself permission to step back from whatever keeps reopening the hurt, whether that means archiving old chats, removing their contact for now, or putting away painful reminders. Channel the time and care you used to give the relationship back into yourself through a small hobby, a personal goal, or an honest conversation with a friend, sibling, or family member you deeply trust so you do not carry the loneliness alone.',
+        p4En: 'Put on a comfort show or favorite movie you already love, order or make a meal you genuinely enjoy, and get cozy on your bed or couch with zero guilt about taking it slow. Giving yourself warmth, good food, and a familiar story lets your body rest while your heart heals at its own pace.',
+        p1Hi: 'ब्रेकअप के बाद का खालीपन आपकी उम्मीद से कहीं ज़्यादा गहरा चोट पहुँचा सकता है। जब आप किसी से गहराई से जुड़े होते हैं, तो आप केवल एक इंसान को नहीं खोते; आप एक साथी, संदेशों और कॉल्स की रोज़ की आदत, और उस भविष्य को खोते हैं जिसकी तस्वीर आप साथ देखने लगे थे। अचानक दिन के साधारण घंटे अजीब तरह से खोखले लगने लगते हैं, और हर सुबह यह याद आने पर कि वे अब आपके जीवन का हिस्सा नहीं हैं, दिल फिर से टूट सकता है। फिर भी जब यह व्यक्ति दूर चला गया है, तब भी आपके पास आप खुद हैं, और जो प्रेम व देखभाल आप उस रिश्ते में उँडेल रहे थे, वह अब आपका है। अपनी भावनाओं के साथ ईमानदारी से बैठना, दर्द दिलाने वाली चीज़ों से पीछे हटना, और उन लोगों का सहारा लेना जो सचमुच आपकी परवाह करते हैं, इसी से आप अपने दिल की रक्षा करते हैं और धीरे धीरे खुद के पास लौटते हैं।',
+        p2Hi: 'एक करीबी रिश्ता आपकी रोज़मर्रा की दिनचर्या और भावनात्मक सुरक्षा में जुड़ जाता है, इसलिए जब वह टूटता है, तो मन परिचितपन और जुड़ाव में अचानक गिरावट महसूस करता है। पुराने संदेशों या तस्वीरों को बार बार देखते रहने से वह भावनात्मक घाव फिर हरा होता रहता है और मन को यह स्वीकार करने से रोकता है कि वह अध्याय बंद हो चुका है। कच्चा अकेलापन आपको ऐसे नए लोगों के सामने भी संवेदनशील बना सकता है जिनकी मंशा आपके हित में न हो, जबकि वही ऊर्जा भरोसेमंद दोस्तों, परिवार और अपनी देखभाल में लगाने से आपको बिना जल्दबाज़ी किसी नए सहारे में कूदे संभलने की ठोस ज़मीन मिलती है।',
+        p3Hi: 'हर उस चीज़ से पीछे हटने की खुद को अनुमति दें जो दर्द को बार बार ताज़ा करती है, चाहे इसका अर्थ पुरानी चैट आर्काइव करना हो, फिलहाल संपर्क हटाना हो, या चुभने वाली यादें दूर रखना हो। जो समय और परवाह आप रिश्ते को देते थे, उसे किसी छोटे शौक, निजी लक्ष्य, या किसी बेहद भरोसेमंद दोस्त, भाई बहन या परिवारजन से सच्ची बातचीत के ज़रिए खुद पर लगाएँ ताकि आप अकेलापन अकेले न ढोएँ।',
+        p4Hi: 'अपना कोई पसंदीदा शो या फिल्म लगाएँ जिसे आप पहले से पसंद करते हैं, मनपसंद खाना मँगवाएँ या बनाएँ, और बिना किसी अपराधबोध के बिस्तर या सोफ़े पर आराम से बैठें। खुद को गर्माहट, अच्छा भोजन और एक जानी पहचानी कहानी देना आपके शरीर को आराम देता है जबकि आपका दिल अपनी गति से भरता है।',
+      },
+      {
+        id: 'letter-6',
+        num: '06',
+        titleEn: 'When a Relationship Starts Hurting You',
+        titleHi: 'जब कोई रिश्ता आपको दुख पहुँचाने लगे',
+        p1En: 'At the beginning, love can make you feel like you are on cloud nine, carrying butterflies and the quiet certainty that you have finally found your person. That is why it feels so disorienting when the very bond that once made you feel safe starts leaving you bruised, anxious, or invisible. Sometimes a partner is simply caught in a busy season and cannot give you their usual time or attention, which is why talking openly before assuming the worst matters so much. Yet there is a painful difference between temporary distance and a relationship where you repeatedly voice your hurt with kindness and nothing changes. Going blind to red flags or enduring silent treatment, broken trust, and steady neglect in the name of love is never a proof of devotion.',
+        p2En: 'When a connection shifts from warmth to emotional pain, it is common to scroll online or ask everyone around you for answers while holding back from the one person who actually needs to hear you. A partner cannot read your mind, so honest, calm communication is always the clearest first test of where things stand. However, healthy relationships require mutual willingness; when kind conversations, patience, or even outside counseling still meet indifference or repeating harm, staying trapped in that cycle slowly erodes your self worth.',
+        p3En: 'Before looking everywhere else for answers, sit down with your partner in a calm moment and share honestly what you are feeling without turning it into a battle. Notice what follows: if your vulnerability is met with genuine care and effort, you have something real to build on, and if it is met with the same coldness or excuses, stop blinding yourself to what the pattern is already telling you.',
+        p4En: 'Step outside for a slow walk around your block or nearest park with no destination and no need to check your phone, noticing the air on your skin and the everyday world moving around you. Physically leaving the room where you have been overthinking helps break the loop and reminds you that your life is much bigger than one painful dynamic.',
+        p1Hi: 'शुरुआत में प्रेम आपको सातवें आसमान पर होने का अहसास करा सकता है, भीतर एक रोमांच और यह शांत भरोसा लिए कि आपको आखिरकार अपना इंसान मिल गया है। इसीलिए यह बेहद भ्रमित करने वाला लगता है जब वही जुड़ाव जो कभी आपको सुरक्षित महसूस कराता था, आपको आहत, बेचैन या अदृश्य छोड़ने लगे। कई बार साथी बस किसी व्यस्त दौर में फँसा होता है और अपना सामान्य समय या ध्यान नहीं दे पाता, इसीलिए सबसे बुरा मान लेने से पहले खुलकर बात करना इतना ज़रूरी है। फिर भी अस्थायी दूरी और ऐसे रिश्ते के बीच एक पीड़ादायक अंतर है जहाँ आप कोमलता से बार बार अपना दुख रखते हैं और कुछ नहीं बदलता। संकेतों से आँखें मूँद लेना या प्रेम के नाम पर खामोशी की सज़ा, टूटा भरोसा और लगातार उपेक्षा सहना कभी भी समर्पण का प्रमाण नहीं है।',
+        p2Hi: 'जब कोई संबंध गर्माहट से भावनात्मक पीड़ा की ओर मुड़ता है, तो अक्सर लोग ऑनलाइन तलाशने लगते हैं या आसपास सबसे जवाब पूछते हैं, जबकि उस एक व्यक्ति से बात करने से हिचकते हैं जिसे वास्तव में आपकी बात सुननी चाहिए। साथी आपका मन नहीं पढ़ सकता, इसलिए ईमानदार और शांत संवाद हमेशा यह समझने की पहली साफ कसौटी है कि बात कहाँ खड़ी है। फिर भी स्वस्थ रिश्तों में आपसी इच्छा ज़रूरी होती है; जब कोमल बातचीत, धैर्य या बाहरी परामर्श के बावजूद बेरुखी या दोहराई जाने वाली चोट ही मिले, तो उस चक्र में फँसे रहना धीरे धीरे आपके आत्मसम्मान को क्षीण करता है।',
+        p3Hi: 'हर जगह जवाब खोजने से पहले किसी शांत पल में अपने साथी के साथ बैठें और बिना इसे लड़ाई बनाए ईमानदारी से बताएँ कि आप क्या महसूस कर रहे हैं। इसके बाद जो हो उस पर ध्यान दें: यदि आपकी संवेदनशीलता को सच्ची परवाह और प्रयास मिलता है, तो आगे बढ़ने के लिए आपके पास कुछ वास्तविक है, और यदि वही ठंडापन या बहाने मिलते हैं, तो उस पैटर्न से आँखें मूंदना बंद करें जो पहले ही सब कह रहा है।',
+        p4Hi: 'बिना किसी मंज़िल और बिना फोन देखे अपने मोहल्ले या पास के पार्क में धीमी सैर पर बाहर निकलें, त्वचा पर हवा और आसपास चलती साधारण दुनिया को महसूस करें। जिस कमरे में आप जरूरत से ज़्यादा सोच रहे थे वहाँ से शरीर को बाहर ले जाना उस चक्र को तोड़ता है और याद दिलाता है कि आपकी ज़िंदगी एक पीड़ादायक समीकरण से कहीं बड़ी है।',
+      },
+      {
+        id: 'letter-7',
+        num: '07',
+        titleEn: 'Finding the Strength to Walk Away',
+        titleHi: 'दूर जाने की शक्ति खोजना',
+        p1En: 'Walking away is rarely a dramatic movie scene; most of the time it happens after months of sleepless nights, a lump choking your throat, and crying yourself to sleep while the other person refuses to notice. Whether this is a romantic relationship, a long friendship, or a painful family dynamic, it is deeply human to cling to what is familiar out of fear that leaving will leave you completely alone. Yet when you have spoken up with honesty, tried to repair things, and even offered to seek help together, and the other person still refuses to meet you halfway, staying does not protect the bond; it only slowly erodes you. Choosing to walk away will feel terrifying and lonely at first, and I will not pretend it will not hurt. Still, choosing your self respect and your peace is one of the quietest, bravest forms of strength you will ever practice, and it clears space for the gentler, truer connections waiting for you ahead.',
+        p2En: 'People often stay in painful relationships, friendships, or family patterns long after mutual care has disappeared because fear of loneliness feels sharper than a familiar hurt. When only one person is willing to communicate, reflect, and grow, no amount of extra patience can carry the connection for two. Stepping away does not mean you failed at loving or loyalty; it means you finally stopped abandoning yourself to keep someone else comfortable.',
+        p3En: 'Ask yourself honestly whether you are staying out of genuine mutual care or out of fear of being alone. If you know in your bones that nothing is changing and your self respect is shrinking every week, give yourself permission to step back, hold steady through the initial quiet without rushing into another unhealthy bond, and trust that the world is wide enough for you to find your real people in time.',
+        p4En: 'Take yourself out for a solo treat at a local cafe, bakery, or favorite spot just for you, sitting comfortably without rushing. Enjoying your own company on your own terms reminds your body that you can carry yourself into something new and build joy by yourself.',
+        p1Hi: 'दूर जाना शायद ही कभी किसी फिल्मी दृश्य जैसा नाटकीय होता है; अधिकतर यह महीनों की बेसुध रातों, गले में अटकती गाँठ, और रोते रोते सो जाने के बाद होता है जबकि दूसरा व्यक्ति देखने को तैयार ही नहीं होता। चाहे यह प्रेम संबंध हो, पुरानी दोस्ती हो, या परिवार का कोई पीड़ादायक ताना बाना, इस डर से परिचित चीज़ से चिपके रहना बेहद मानवीय है कि जाने से आप बिल्कुल अकेले पड़ जाएँगे। फिर भी जब आप ईमानदारी से बोल चुके हों, चीज़ें सुधारने की कोशिश कर चुके हों, और साथ मिलकर मदद लेने का प्रस्ताव भी दे चुके हों, और सामने वाला फिर भी बीच रास्ते मिलने को तैयार न हो, तो टिके रहना रिश्ते को नहीं बचाता; वह बस धीरे धीरे आपको भीतर से घिसता है। दूर जाने का निर्णय शुरुआत में डरावना और अकेला लगेगा, और मैं यह ढोंग नहीं करूँगी कि इससे दर्द नहीं होगा। फिर भी अपने आत्मसम्मान और अपनी शांति को चुनना आपकी सबसे शांत और साहसी शक्तियों में से एक है, और यह आगे इंतज़ार कर रहे अधिक कोमल व सच्चे जुड़ावों के लिए जगह बनाता है।',
+        p2Hi: 'आपसी परवाह खत्म हो जाने के बहुत बाद भी लोग अक्सर पीड़ादायक रिश्तों, दोस्ती या पारिवारिक ढर्रों में इसलिए बने रहते हैं क्योंकि अकेलेपन का डर जानी पहचानी चोट से ज़्यादा तीखा लगता है। जब केवल एक व्यक्ति संवाद करने, आत्मचिंतन करने और बढ़ने को तैयार हो, तो अतिरिक्त धैर्य की कोई भी मात्रा दो लोगों का रिश्ता अकेले नहीं ढो सकती। पीछे हटने का यह अर्थ नहीं है कि आप प्रेम या वफ़ादारी में असफल हुए; इसका अर्थ है कि किसी और को सहज रखने के लिए आपने आखिरकार खुद को छोड़ना बंद कर दिया।',
+        p3Hi: 'खुद से ईमानदारी से पूछें कि आप सच्ची आपसी परवाह के कारण रुक रहे हैं या अकेले पड़ जाने के डर से। यदि आप भीतर से जानते हैं कि कुछ नहीं बदल रहा और हर हफ्ते आपका आत्मसम्मान सिमट रहा है, तो खुद को पीछे हटने की अनुमति दें, शुरुआती सन्नाटे में बिना किसी दूसरे अस्वस्थ जुड़ाव में जल्दबाज़ी किए स्थिर रहें, और भरोसा रखें कि दुनिया इतनी बड़ी है कि समय के साथ आपको अपने सच्चे लोग मिल जाएँगे।',
+        p4Hi: 'किसी स्थानीय कैफ़े, बेकरी या अपने पसंदीदा स्थान पर बिना किसी जल्दबाज़ी आराम से बैठकर खुद को एक छोटी सी दावत दें। अपनी शर्तों पर अपनी ही संगति का आनंद लेना आपके शरीर को याद दिलाता है कि आप खुद को किसी नई शुरुआत तक ले जा सकते हैं और अपने बल पर खुशी रच सकते हैं।',
+      },
+      {
+        id: 'letter-8',
+        num: '08',
+        titleEn: 'When Your Parents Are There, but You Still Feel Alone',
+        titleHi: 'जब माता पिता साथ हों, पर आप फिर भी अकेले महसूस करें',
+        p1En: 'It is a quiet, confusing kind of loneliness when your parents are right there in your life, whether under the very same roof or on the other end of a phone call, yet you still feel unseen. You may try pushing yourself relentlessly, chasing perfection, hiding every failure, and achieving things you did not even choose just to see a spark of respect or pride in their eyes. Sometimes, if you gather the courage to open up and tell them how lonely you feel, they truly listen and things begin to soften. Yet there are also times when you pour your heart out and they still do not understand, leaving you anxious that opening up only pushed them further away. Even then, you do not have to keep living under pressure just to earn approval; choosing your own path and doing what genuinely feels right to you gives you a quiet peace when you lay your head down at night, knowing you honored yourself whether or not their validation arrives right away.',
+        p2En: 'When emotional warmth and acceptance feel tied to performance, it is easy to use perfectionism and overachievement as a way to earn belonging. Opening up without being met in return can trigger vulnerability and fear of rejection, making it tempting to shrink back into pleasing others. True self worth grows when your choices reflect your own values rather than constant external pressure, allowing you to feel grounded in your own skin while leaning on the relationships in your life where support flows freely.',
+        p3En: 'If you feel safe enough, try sharing what you are carrying with your parents calmly at least once, because unspoken feelings can never be understood. If they still cannot meet you where you are, stop chasing approval through achievements you do not even want; choose one goal that truly belongs to you, protect your sanity, and nurture the friendships and bonds in your life where you already feel supported.',
+        p4En: 'Put on your favorite outfit or comfiest hoodie, step out to a peaceful corner like a park bench or quiet bookstore, and let yourself unwind in a space you chose for yourself. Claiming a little pocket of your own world reminds your body that you can build warmth and belonging on your own terms.',
+        p1Hi: 'यह एक शांत और उलझा देने वाला अकेलापन है जब माता पिता आपके जीवन में मौजूद हों, चाहे एक ही छत के नीचे या फोन की दूसरी तरफ, और फिर भी आप खुद को अनदेखा महसूस करें। शायद आप खुद को लगातार आगे धकेलते हों, पूर्णता के पीछे भागते हों, हर असफलता छिपाते हों, और वे उपलब्धियाँ हासिल करते हों जिन्हें आपने खुद चुना ही नहीं, केवल उनकी आँखों में सम्मान या गर्व की एक चमक देखने के लिए। कई बार यदि आप हिम्मत जुटाकर खुलते हैं और बताते हैं कि आप कितना अकेला महसूस करते हैं, तो वे सचमुच सुनते हैं और चीज़ें नरम पड़ने लगती हैं। फिर भी ऐसे पल भी आते हैं जब आप अपना दिल खोलकर रख देते हैं और वे फिर भी नहीं समझ पाते, जिससे यह चिंता घेर लेती है कि खुलने से वे और दूर तो नहीं हो गए। उस स्थिति में भी स्वीकृति पाने के लिए लगातार दबाव में जीते रहने की ज़रूरत नहीं है; अपना रास्ता चुनना और जो सच में सही लगे वही करना रात को तकिये पर सिर रखते हुए एक शांत सुकून देता है, यह जानते हुए कि उनकी स्वीकृति तुरंत मिले या न मिले, आपने खुद का सम्मान किया।',
+        p2Hi: 'जब भावनात्मक गर्माहट और स्वीकार्यता प्रदर्शन से जुड़ी लगती है, तो अपनापन पाने के सहारे के रूप में पूर्णतावाद और ज़रूरत से ज़्यादा उपलब्धियों का पीछा करना आसान हो जाता है। बदले में वैसी समझ न मिलने पर संवेदनशीलता और अस्वीकार किए जाने का डर जाग सकता है, जिससे दूसरों को खुश करने में सिमट जाने का मन करता है। सच्चा आत्मसम्मान तब बढ़ता है जब आपके चुनाव लगातार बाहरी दबाव के बजाय आपके अपने मूल्यों को दर्शाते हैं, जिससे आप अपने भीतर स्थिर महसूस करते हैं और उन रिश्तों का सहारा लेते हैं जहाँ समर्थन सहजता से मिलता है।',
+        p3Hi: 'यदि आपको काफी सुरक्षित लगे, तो कम से कम एक बार शांत मन से अपने माता पिता के साथ वह साझा करने की कोशिश करें जो आप संभाले हुए हैं, क्योंकि अनकही भावनाएँ कभी समझी नहीं जा सकतीं। यदि वे फिर भी वहाँ नहीं पहुँच पाते जहाँ आप हैं, तो उन उपलब्धियों के सहारे स्वीकृति पाना बंद करें जिन्हें आप चाहते ही नहीं; एक ऐसा लक्ष्य चुनें जो सच में आपका हो, अपनी मानसिक शांति बचाएँ, और उन मित्रताओं व संबंधों को सींचें जहाँ आप पहले से सहारा महसूस करते हैं।',
+        p4Hi: 'अपना पसंदीदा पहनावा या सबसे आरामदायक हुडी पहनें, पार्क की बेंच या किसी शांत किताबों की दुकान जैसे किसी शांत कोने में जाएँ, और अपनी चुनी हुई जगह में खुद को ढीला छोड़ें। अपनी दुनिया का एक छोटा सा हिस्सा अपने लिए चुनना आपके शरीर को याद दिलाता है कि आप अपनी शर्तों पर गर्माहट और अपनापन बना सकते हैं।',
+      },
+      {
+        id: 'letter-9',
+        num: '09',
+        titleEn: 'When Home Doesn’t Feel Like a Place Where You Can Be Heard',
+        titleHi: 'जब घर ऐसी जगह न लगे जहाँ आपकी बात सुनी जा सके',
+        p1En: 'For many people, home is the softest place to land at the end of a heavy day, filled with warmth and the relief of finally letting your guard down. Yet when home is not a place where you can speak openly or feel truly heard by the people you live with, walking through the front door can make you feel like a quiet stranger in your own space. Instead of feeling rested, you start looking for ways to stay out longer, searching for comfort in other places, other people, or habits that temporarily numb the silence. When those around you do not listen, it becomes even more important that you listen to yourself first. You are allowed to build a safe corner inside your own life, pay attention to what genuinely comforts you, and become your own steady anchor rather than waiting endlessly for someone else to finally hear you.',
+        p2En: 'When your thoughts, boundaries, or emotions are routinely brushed aside at home, it becomes hard to treat that space as a place of rest. Turning toward external escapes is an understandable search for relief, though numbing habits often carry heavier consequences later. Checking in with your own feelings, noticing what brings you genuine calm, and offering yourself the attentiveness you wished others would give creates real emotional shelter from the inside out.',
+        p3En: 'Find one quiet corner where you feel safe enough to check in with yourself honestly. Ask yourself what you are carrying right now, what small things genuinely make you feel lighter or happy, and what you can do today to bring yourself a little comfort, then choose one of those small things intentionally without waiting for anyone else’s permission.',
+        p4En: 'Step out onto a balcony, courtyard, or open doorway for two minutes and let your eyes rest on distant trees or the open sky. Looking far outward instead of staring at walls or screens gives your mind and eyes a genuine sense of room to breathe.',
+        p1Hi: 'कई लोगों के लिए घर भारी दिन के अंत में उतरने की सबसे नरम जगह होता है, जो गर्माहट और आखिरकार अपना कवच उतार देने की राहत से भरी होती है। फिर भी जब घर ऐसी जगह न हो जहाँ आप खुलकर बोल सकें या जिनके साथ रहते हैं उनसे सच में सुना हुआ महसूस कर सकें, तो मुख्य दरवाज़े से भीतर कदम रखना आपको अपनी ही जगह में एक शांत अजनबी जैसा महसूस करा सकता है। विश्राम मिलने के बजाय आप बाहर ज़्यादा देर रुकने के बहाने खोजने लगते हैं, दूसरी जगहों, दूसरे लोगों या ऐसी आदतों में आराम तलाशने लगते हैं जो सन्नाटे को कुछ देर के लिए सुन्न कर दें। जब आसपास के लोग न सुनें, तो यह और भी ज़रूरी हो जाता है कि पहले आप खुद की सुनें। आपको अपने ही जीवन के भीतर एक सुरक्षित कोना बनाने, यह देखने की अनुमति है कि आपको सच में किस चीज़ से आराम मिलता है, और किसी और के सुनने का अंतहीन इंतज़ार करने के बजाय खुद का स्थिर सहारा बनने का हक है।',
+        p2Hi: 'जब घर में आपके विचार, सीमाएँ या भावनाएँ नियमित रूप से दरकिनार कर दी जाती हैं, तो उस जगह को विश्राम की जगह मानना कठिन हो जाता है। बाहरी पलायन की ओर मुड़ना राहत की एक समझ आने वाली खोज है, हालाँकि सुन्न करने वाली आदतें बाद में अधिक भारी परिणाम लाती हैं। अपनी भावनाओं का हाल पूछना, यह देखना कि किस चीज़ से सच्ची शांति मिलती है, और खुद को वही ध्यान देना जिसकी उम्मीद आप दूसरों से करते थे, भीतर से बाहर की ओर सच्चा भावनात्मक आश्रय रचता है।',
+        p3Hi: 'एक ऐसा शांत कोना खोजें जहाँ आपको ईमानदारी से खुद का हाल जानने के लिए काफी सुरक्षित लगे। खुद से पूछें कि अभी आप क्या संभाले हुए हैं, कौन सी छोटी बातें आपको सच में हल्का या खुश करती हैं, और आज खुद को थोड़ा सा आराम देने के लिए आप क्या कर सकते हैं, फिर किसी और की अनुमति का इंतज़ार किए बिना जानबूझकर उनमें से एक छोटी बात चुनें।',
+        p4Hi: 'दो मिनट के लिए बालकनी, आँगन या खुले दरवाज़े पर निकलें और दूर के पेड़ों या खुले आसमान पर अपनी नज़र टिकने दें। दीवारों या स्क्रीन को घूरने के बजाय दूर बाहर देखना आपके मन और आँखों को साँस लेने की सच्ची जगह देता है।',
+      },
+      {
+        id: 'letter-10',
+        num: '10',
+        titleEn: 'When Everything Feels Like Too Much',
+        titleHi: 'जब सब कुछ ज़रूरत से ज़्यादा लगने लगे',
+        p1En: 'When everything feels like too much, it is rarely one single problem; it is every worry, emotion, and expectation crashing into you at the exact same moment. You feel heavy, scattered, and frozen, and if someone asks what is wrong, you do not even know where to begin because you cannot tell one feeling apart from another. In moments like that, your mind naturally starts picturing the worst outcome for every single thing at once. Please pause and remind yourself that feeling overwhelmed does not mean your life is falling apart; it simply means you are carrying too many unorganized thoughts at the same time. You do not have to solve your entire life today; you only need to empty the noise out of your head one piece at a time.',
+        p2En: 'Emotional overwhelm happens when too many feelings and demands pile up faster than your mind can sort them, blurring individual concerns into one giant wall of stress. When your mind is overloaded like this, it shifts into worst case thinking and makes ordinary problems look impossible. Moving those tangled thoughts outside your head onto paper or into a trusted conversation breaks that mental traffic jam and lets you see what actually needs attention first.',
+        p3En: 'Take a blank sheet of paper and a pen, and dump everything sitting in your head onto the page without trying to make it neat or logical. Once it is out in front of you, look at what is carrying the heaviest weight, or if you simply needed to vent the pain out of your chest, tear the page into tiny pieces and throw it away as a physical release; if your thoughts still feel dark, share one honest piece of what you wrote with someone you trust so they can offer a steadier perspective.',
+        p4En: 'Step away from all your screens, hold a cold glass of water or run cool water over your wrists and the back of your neck, or bite into something crisp and refreshing like a slice of apple or cold fruit. A sharp, clean sensory shift interrupts the mental noise and brings you right back into the moment.',
+        p1Hi: 'जब सब कुछ ज़रूरत से ज़्यादा लगने लगे, तो वह शायद ही कभी कोई एक समस्या होती है; वह हर चिंता, भावना और अपेक्षा का ठीक उसी क्षण आप पर टूट पड़ना होता है। आप भारी, बिखरे हुए और जमे हुए महसूस करते हैं, और यदि कोई पूछे कि क्या हुआ है, तो आपको यह भी समझ नहीं आता कि कहाँ से शुरू करें क्योंकि आप एक भावना को दूसरी से अलग नहीं कर पाते। ऐसे पलों में मन स्वाभाविक रूप से हर एक चीज़ का सबसे बुरा नतीजा एक साथ देखने लगता है। कृपया थोड़ा रुकें और खुद को याद दिलाएँ कि अभिभूत महसूस करने का यह अर्थ नहीं है कि आपकी ज़िंदगी बिखर रही है; इसका बस इतना मतलब है कि आप एक ही समय में बहुत सारे अव्यवस्थित विचार ढो रहे हैं। आपको आज अपनी पूरी ज़िंदगी सुलझाने की ज़रूरत नहीं है; आपको बस अपने सिर के भीतर का शोर एक एक टुकड़े करके बाहर निकालना है।',
+        p2Hi: 'भावनात्मक अभिभूतता तब होती है जब बहुत सारी भावनाएँ और माँगें मन के उन्हें छँटाई करने से तेज़ इकट्ठी हो जाती हैं, जिससे अलग अलग चिंताएँ मिलकर तनाव की एक विशाल दीवार बन जाती हैं। जब मन इस तरह ज़रूरत से ज़्यादा भर जाता है, तो वह सबसे बुरे हालात की सोच में चला जाता है और साधारण समस्याओं को भी असंभव दिखाने लगता है। उन उलझे विचारों को सिर से बाहर निकालकर कागज़ पर या किसी भरोसेमंद बातचीत में उतारना उस मानसिक जाम को तोड़ता है और यह देखने देता है कि वास्तव में सबसे पहले किस चीज़ पर ध्यान चाहिए।',
+        p3Hi: 'एक कोरा कागज़ और कलम लें, और बिना इसे साफ सुथरा या तर्कसंगत बनाने की कोशिश किए जो कुछ भी आपके मन में बैठा है उसे पन्ने पर उतार दें। जब वह आपके सामने आ जाए, तो देखें कि किस बात का बोझ सबसे भारी है, या यदि आपको केवल सीने का दर्द बाहर निकालना था, तो कागज़ को छोटे छोटे टुकड़ों में फाड़कर एक शारीरिक राहत के रूप में फेंक दें; यदि विचार फिर भी भारी या अंधकारमय लगें, तो जो लिखा है उसका एक सच्चा हिस्सा किसी भरोसेमंद व्यक्ति से साझा करें ताकि वे अधिक स्थिर नज़रिए से देख सकें।',
+        p4Hi: 'सभी स्क्रीन से दूर हटें, ठंडे पानी का गिलास थामें या कलाइयों और गर्दन के पिछले हिस्से पर ठंडा पानी चलाएँ, या सेब या ठंडे फल के टुकड़े जैसी किसी कुरकुरी और ताज़ा चीज़ का स्वाद लें। एक तीखा और साफ इंद्रिय बदलाव मानसिक शोर को रोकता है और आपको वापस इसी क्षण में ले आता है।',
+      },
+      {
+        id: 'letter-11',
+        num: '11',
+        titleEn: 'Learning to Be Kind to Yourself',
+        titleHi: 'खुद के प्रति दयालु होना सीखना',
+        p1En: 'Everywhere you look, on walls, books, social media posts, and even printed across shirts, the world reminds you to be kind to others, to strangers, and to every living creature around you. Yet almost nobody reminds you that you belong on that list too. When life feels unstable, when your career is not moving the way you planned, when you are carrying a failure, a heartbreak, or a loss, it is so easy to turn against yourself with harsh words you would never speak aloud to anyone else. Being gentle with yourself is not an excuse to give up; it is basic human decency offered inward. You deserve the very same warmth, patience, and respect when you are struggling as you freely give to the people you love.',
+        p2En: 'Many of us grow up believing that being tough on ourselves keeps us disciplined, so when things go downhill, our inner voice becomes sharp and unforgiving. In reality, harsh self criticism drains your energy and adds weight on top of an already difficult season. Practicing self kindness softens that inner attack, keeps your dignity intact while things are messy, and gives you the steadiness you need to keep going.',
+        p3En: 'The next time you catch yourself speaking harshly to yourself after a setback, pause and ask one honest question: if a close friend or your own daughter were sitting in front of you going through this exact struggle, what would you say to them? Offer yourself those exact same words, and let that gentleness guide your next step today.',
+        p4En: 'Take a long, warm, unhurried shower where you do not rush the clock, letting the water wash over your shoulders and back while you treat yourself with genuine care. Giving yourself that uninterrupted time is a quiet way of telling yourself that your comfort matters right now.',
+        p1Hi: 'जहाँ भी देखें, दीवारों पर, किताबों में, सोशल मीडिया पोस्ट पर, और यहाँ तक कि कमीज़ों पर छपे शब्दों में, दुनिया आपको दूसरों के प्रति, अजनबियों के प्रति, और आसपास के हर जीव के प्रति दयालु रहने की याद दिलाती है। फिर भी लगभग कोई यह याद नहीं दिलाता कि उस सूची में आप भी शामिल हैं। जब जीवन अस्थिर लगे, जब करियर आपकी योजना के अनुसार न चल रहा हो, जब आप किसी असफलता, दिल टूटने या किसी नुकसान का बोझ उठा रहे हों, तो खुद के खिलाफ ऐसे कठोर शब्द बोलना बहुत आसान हो जाता है जो आप किसी और से ज़ोर से कभी नहीं कहेंगे। खुद के प्रति कोमल होना हार मानने का बहाना नहीं है; यह भीतर की ओर दी जाने वाली बुनियादी मानवीय शालीनता है। जब आप संघर्ष कर रहे हों, तब भी आप उतनी ही गर्माहट, धैर्य और सम्मान के हकदार हैं जितना आप अपने प्रियजनों को सहजता से देते हैं।',
+        p2Hi: 'हममें से कई लोग यह मानते हुए बड़े होते हैं कि खुद पर सख्त रहने से अनुशासन बना रहता है, इसलिए जब चीज़ें बिगड़ती हैं, तो हमारी भीतरी आवाज़ तीखी और कठोर हो जाती है। वास्तव में कठोर आत्मालोचना आपकी ऊर्जा खींच लेती है और पहले से कठिन दौर के ऊपर और बोझ डाल देती है। आत्मकरुणा का अभ्यास उस भीतरी प्रहार को नरम करता है, उलझी स्थितियों के बीच भी आपकी गरिमा बनाए रखता है, और आगे बढ़ते रहने के लिए ज़रूरी स्थिरता देता है।',
+        p3Hi: 'अगली बार जब किसी रुकावट के बाद आप खुद से कठोरता से बोलते हुए खुद को पकड़ें, तो रुकें और एक ईमानदार सवाल पूछें: यदि कोई करीबी दोस्त या आपकी अपनी बेटी ठीक इसी संघर्ष से गुजरते हुए आपके सामने बैठी होती, तो आप उनसे क्या कहते? ठीक वही शब्द खुद को दें, और आज उसी कोमलता को अपना अगला कदम तय करने दें।',
+        p4Hi: 'घड़ी की जल्दबाज़ी किए बिना लंबा, गरम और निश्चिंत स्नान करें, पानी को कंधों और पीठ पर बहने दें जबकि आप खुद से सच्ची परवाह के साथ पेश आएँ। खुद को यह निर्बाध समय देना खुद से यह कहने का एक शांत तरीका है कि अभी आपका आराम मायने रखता है।',
+      },
+      {
+        id: 'letter-12',
+        num: '12',
+        titleEn: 'When You Feel Like You’re Falling Behind',
+        titleHi: 'जब आपको लगे कि आप पीछे छूट रहे हैं',
+        p1En: 'Early on, we all tend to draw a neat blueprint for our lives, setting checklists and timelines for where we should be and what we should have achieved by a certain age. When those milestones do not happen on schedule, it is easy to feel defeated, hopeless, or convinced that you are failing at life. Then comes the hardest part of all: watching friends, classmates, or people your age celebrate wins while you feel stuck in the exact same place. Yet a timeline that asks a four year journey to finish in two is not proof that you are failing; it is only a plan that needs gentler, more realistic steps. Not every flower blooms on the same day or under the exact same conditions, and taking a little more time does not take away from the value of your goal; you are allowed to clap for others while quietly working on yourself, trust that being a work in progress is completely okay, and wait patiently for your own turn to bloom.',
+        p2En: 'Comparison takes a heavy toll on your mental health when you are already tender about an unmet goal, turning someone else’s ordinary milestone into harsh self judgment. Unrealistic timelines ignore how differently people grow, what hidden obstacles each person carries, and how often meaningful work takes longer than we initially guessed. Setting realistic steps and honoring your own pace protects your sanity while keeping your heart in the work you are building.',
+        p3En: 'Instead of staring at everyone else’s big milestones, open your notes app or keep a small bowl or box beside your desk and write down your own quiet achievements on paper chits as they happen. Include even the smallest baby steps, like finishing a workout on a day you barely wanted to leave bed, eating a meal alone at a restaurant, or taking the first tiny step toward a career goal; when you open that box at the end of the year and read through those notes, you will see with your own eyes how much you actually moved forward, and it will bring a genuine smile to your face.',
+        p4En: 'Order or make a small celebration treat for yourself today, put away your phone so you are not scrolling through anyone else’s life, and actually savor it without rushing. Celebrating yourself right where you are reminds your body that your life matters today, not just after you hit a milestone.',
+        p1Hi: 'शुरुआत में हम सभी अपने जीवन का एक साफ खाका खींचने लगते हैं, चेकलिस्ट और समयसीमा बनाते हैं कि एक निश्चित उम्र तक हमें कहाँ होना चाहिए और क्या हासिल कर लेना चाहिए। जब वे पड़ाव तय समय पर पूरे नहीं होते, तो हारा हुआ, निराश महसूस करना या यह मान लेना आसान हो जाता है कि आप जीवन में असफल हो रहे हैं। फिर सबसे कठिन हिस्सा आता है: दोस्तों, सहपाठियों या अपनी उम्र के लोगों को उपलब्धियों का जश्न मनाते देखना जबकि आप ठीक उसी जगह अटके महसूस करते हैं। फिर भी ऐसी समयसीमा जो चार साल की यात्रा को दो साल में पूरा करने को कहे, वह आपकी असफलता का प्रमाण नहीं है; वह केवल ऐसी योजना है जिसे अधिक कोमल और यथार्थवादी कदमों की ज़रूरत है। हर फूल एक ही दिन या बिल्कुल एक जैसी परिस्थितियों में नहीं खिलता, और थोड़ा अधिक समय लेने से आपके लक्ष्य का मूल्य कम नहीं होता; आपको दूसरों के लिए ताली बजाते हुए चुपचाप खुद पर काम करने, यह मानने का हक है कि एक निरंतर बनती हुई यात्रा में होना पूरी तरह ठीक है, और अपने खिलने की बारी का धैर्यपूर्वक इंतज़ार करने का।',
+        p2Hi: 'जब आप किसी अधूरे लक्ष्य को लेकर पहले से संवेदनशील हों, तब तुलना मानसिक स्वास्थ्य पर भारी पड़ती है और किसी और के साधारण पड़ाव को कठोर आत्मनिर्णय में बदल देती है। अवास्तविक समयसीमाएँ इस बात को नज़रअंदाज़ करती हैं कि लोग कितनी अलग अलग तरह से बढ़ते हैं, हर व्यक्ति के भीतर कौन सी छिपी बाधाएँ होती हैं, और सार्थक काम में अक्सर शुरुआती अनुमान से अधिक समय लगता है। यथार्थवादी कदम तय करना और अपनी गति का सम्मान करना आपकी मानसिक शांति की रक्षा करता है और आपके काम में आपका मन बनाए रखता है।',
+        p3Hi: 'दूसरों के बड़े पड़ावों को घूरने के बजाय अपना नोट्स ऐप खोलें या मेज़ के पास एक छोटी कटोरी या डिब्बी रखें और अपनी शांत उपलब्धियों को होते ही कागज़ की पर्चियों पर लिखें। इसमें सबसे छोटे कदम भी शामिल करें, जैसे उस दिन भी कसरत पूरी करना जिस दिन बिस्तर छोड़ने का मन मुश्किल से हुआ हो, रेस्तराँ में अकेले भोजन करना, या करियर के लक्ष्य की ओर पहला छोटा सा कदम बढ़ाना; जब साल के अंत में आप वह डिब्बी खोलेंगे और वे पर्चियाँ पढ़ेंगे, तो अपनी आँखों से देखेंगे कि आप सच में कितना आगे बढ़े, और इससे आपके चेहरे पर सच्ची मुस्कान आएगी।',
+        p4Hi: 'आज खुद के लिए कोई छोटी सी खुशी की चीज़ मँगवाएँ या बनाएँ, फोन दूर रखें ताकि आप किसी और का जीवन न देखते रहें, और बिना जल्दबाज़ी उसका स्वाद लें। ठीक वहीं खुद का उत्सव मनाना जहाँ आप अभी हैं, आपके शरीर को याद दिलाता है कि आपका जीवन आज भी मायने रखता है, केवल किसी पड़ाव को छूने के बाद नहीं।',
+      },
+      {
+        id: 'letter-13',
+        num: '13',
+        titleEn: 'When You’re Tired of Always Being the Strong One',
+        titleHi: 'जब हमेशा मजबूत बने रहने से आप थक जाएँ',
+        p1En: 'There is a quiet trap in being the person everyone else leans on: people start assuming you can carry anything alone, and slowly you start believing it too. Being independent and showing up for your own life is wonderful, yet pretending to be unbreakable just because you have been conditioned to bear everything by yourself is deeply exhausting. There is no real strength in silently suffering through experiences you never wanted or staying around people who make you feel unsafe just to prove you can handle it. When you keep saying yes even when your heart is saying no, swallowing every burden without taking a stand, you do not just get tired; you get completely drained. Real strength looks like healthy assertiveness: setting things down, saying no before your mental health pays the price, and letting yourself be human too.',
+        p2En: 'When you are used to being the capable or resilient one, taking on every responsibility without asking for help can feel automatic, almost like a duty you cannot refuse. Yet saying yes past the point of emotional comfort slowly hollows you out, leaving you depleted and unable to blame anyone else because you volunteered to carry it all alone. Healthy assertiveness protects your sanity by honoring your actual capacity rather than forcing you to perform endless endurance.',
+        p3En: 'Practice saying a calm, clear no to one request, experience, or person that leaves you feeling uncomfortable, unsafe, or mentally drained. Give yourself permission to say yes only up to the extent where you can stay sane and at peace, choosing the things that nourish your mind rather than exhausting it.',
+        p4En: 'Curl up on your bed or sofa on your side with a pillow tucked against your chest and let yourself lie still without checking messages or fixing anything for five minutes. Giving yourself permission to curl up and take up soft space lets your body finally drop its armor.',
+        p1Hi: 'जिस व्यक्ति का सहारा बाकी सब लेते हैं, उसके होने में एक शांत जाल होता है: लोग मानने लगते हैं कि आप अकेले कुछ भी उठा सकते हैं, और धीरे धीरे आप भी यही मानने लगते हैं। आत्मनिर्भर होना और अपने जीवन के लिए खड़ा होना अद्भुत है, मगर केवल इसलिए अडिग होने का नाटक करना कि आपको सब कुछ अकेले सहने की आदत डाली गई है, बेहद थका देने वाला है। उन अनुभवों को चुपचाप सहने में जो आपने कभी चाहे ही नहीं, या उन लोगों के आसपास रहने में जो आपको असुरक्षित महसूस कराते हैं केवल यह साबित करने के लिए कि आप संभाल सकते हैं, कोई सच्ची ताकत नहीं है। जब मन ना कह रहा हो तब भी आप हाँ कहते रहते हैं, बिना कोई स्पष्ट सीमा रखे हर बोझ निगलते हैं, तो आप केवल थकते नहीं; पूरी तरह निचुड़ जाते हैं। सच्ची ताकत स्वस्थ दृढ़ता में दिखती है: चीज़ों को नीचे रखना, मानसिक स्वास्थ्य की कीमत चुकाने से पहले ना कहना, और खुद को भी एक इंसान होने देना।',
+        p2Hi: 'जब आपको सक्षम या जुझारू होने की आदत होती है, तो बिना मदद माँगे हर ज़िम्मेदारी उठा लेना स्वाभाविक लग सकता है, लगभग ऐसे कर्तव्य जैसा जिसे आप ठुकरा नहीं सकते। फिर भी भावनात्मक सहजता की सीमा पार करके हाँ कहते रहना धीरे धीरे आपको भीतर से खोखला कर देता है, जिससे आप थककर चूर हो जाते हैं और किसी और को दोष भी नहीं दे पाते क्योंकि सब कुछ अकेले उठाने की शुरुआत आपने खुद की थी। स्वस्थ दृढ़ता आपकी वास्तविक क्षमता का सम्मान करके आपकी मानसिक शांति की रक्षा करती है, बजाय इसके कि वह आपको अंतहीन सहनशीलता का प्रदर्शन करने पर मजबूर करे।',
+        p3Hi: 'किसी एक ऐसे अनुरोध, अनुभव या व्यक्ति को शांत और स्पष्ट ना कहने का अभ्यास करें जो आपको असहज, असुरक्षित या मानसिक रूप से थका हुआ महसूस कराता है। खुद को केवल वहाँ तक हाँ कहने की अनुमति दें जहाँ तक आप स्वस्थ और शांत रह सकें, और उन चीज़ों को चुनें जो आपके मन को पोषण दें न कि उसे थकाएँ।',
+        p4Hi: 'बिस्तर या सोफ़े पर करवट लेकर लेटें, सीने से तकिया लगाएँ, और पाँच मिनट तक संदेश देखे या कुछ भी ठीक किए बिना स्थिर लेटे रहें। खुद को सिमटकर नरम जगह लेने की अनुमति देना आपके शरीर को आखिरकार अपना कवच उतारने देता है।',
+      },
+    ];
+
+    const SUPPORT_LINES = [
+      {
+        titleEn: 'Emergency Services',
+        titleHi: 'आपातकालीन सेवाएँ',
+        detailEn: '112 or 108 (free and confidential emergency dispatch across India, available 24 hours a day, 7 days a week)',
+        detailHi: '112 या 108 (पूरे भारत में निःशुल्क और गोपनीय आपातकालीन सहायता, सप्ताह के 7 दिन, चौबीसों घंटे उपलब्ध)',
+        actions: [
+          { type: 'call', labelEn: '112', labelHi: '112', href: 'tel:112' },
+          { type: 'call', labelEn: '108', labelHi: '108', href: 'tel:108' },
+        ],
+      },
+      {
+        titleEn: 'Tele MANAS',
+        titleHi: 'टेली मानस (Tele MANAS)',
+        detailEn: '14416 or 1800 891 4416 (free and confidential mental health support in Hindi, English, and regional languages, available 24 hours a day, 7 days a week)',
+        detailHi: '14416 या 1800 891 4416 (हिंदी, अंग्रेज़ी और क्षेत्रीय भाषाओं में निःशुल्क और गोपनीय मानसिक स्वास्थ्य सहायता, सप्ताह के 7 दिन, चौबीसों घंटे उपलब्ध)',
+        actions: [
+          { type: 'call', labelEn: '14416', labelHi: '14416', href: 'tel:14416' },
+          { type: 'open', labelEn: 'Website', labelHi: 'वेबसाइट', href: 'https://telemanas.mohfw.gov.in' },
+        ],
+      },
+      {
+        titleEn: 'Fortis Stress Helpline',
+        titleHi: 'फोर्टिस तनाव सहायता रेखा',
+        detailEn: '+91 83768 04102 (free and confidential emotional support across India, available 24 hours a day, 7 days a week)',
+        detailHi: '+91 83768 04102 (पूरे भारत में निःशुल्क और गोपनीय भावनात्मक सहायता, सप्ताह के 7 दिन, चौबीसों घंटे उपलब्ध)',
+        actions: [
+          { type: 'call', labelEn: '+91 83768 04102', labelHi: '+91 83768 04102', href: 'tel:+918376804102' },
+        ],
+      },
+      {
+        titleEn: 'Mpower 1on1',
+        titleHi: 'एमपावर (Mpower 1on1)',
+        detailEn: '1800 120 820050 (free and confidential emotional support and counselling in English, Hindi, and Marathi, available 24 hours a day, 7 days a week)',
+        detailHi: '1800 120 820050 (अंग्रेज़ी, हिंदी और मराठी में निःशुल्क और गोपनीय भावनात्मक सहारा व परामर्श, सप्ताह के 7 दिन, चौबीसों घंटे उपलब्ध)',
+        actions: [
+          { type: 'call', labelEn: '1800 120 820050', labelHi: '1800 120 820050', href: 'tel:1800120820050' },
+          { type: 'open', labelEn: 'Website', labelHi: 'वेबसाइट', href: 'https://mpowerminds.com' },
+        ],
+      },
+      {
+        titleEn: 'Sneha Suicide Prevention',
+        titleHi: 'स्नेहा सहायता केंद्र',
+        detailEn: '+91 44 2464 0050 (free and confidential support in English and Tamil, available every day)',
+        detailHi: '+91 44 2464 0050 (अंग्रेज़ी और तमिल में निःशुल्क और गोपनीय सहायता, प्रतिदिन उपलब्ध)',
+        actions: [
+          { type: 'call', labelEn: '+91 44 2464 0050', labelHi: '+91 44 2464 0050', href: 'tel:+914424640050' },
+          { type: 'open', labelEn: 'Website', labelHi: 'वेबसाइट', href: 'https://snehaindia.org' },
+        ],
+      },
+      {
+        titleEn: 'International Helplines Directory',
+        titleHi: 'अंतरराष्ट्रीय सहायता निर्देशिका',
+        detailEn: 'findahelpline.com (free and confidential directory connecting people with local listening and support services worldwide)',
+        detailHi: 'findahelpline.com (विश्व भर में स्थानीय सुनने और सहायता सेवाओं से जोड़ने वाली निःशुल्क और गोपनीय निर्देशिका)',
+        actions: [
+          { type: 'open', labelEn: 'Directory', labelHi: 'निर्देशिका', href: 'https://findahelpline.com' },
+          { type: 'find', labelEn: 'Local Support', labelHi: 'स्थानीय सहायता', href: 'https://findahelpline.com' },
+        ],
+      },
+    ];
+
+    function updateSunNote(openedCount) {
+      const el = document.getElementById('wsSunNote');
+      if (!el) return;
+      const c = COPY[langMode];
+      setCleanText(el, openedCount >= LETTERS.length ? c.sunAfter : c.sunBefore);
+    }
+
+    function updateReadCount() {
+      const readSet = loadReadLetters();
+      setCleanText(document.getElementById('readProgressLabel'), COPY[langMode].readCount(readSet.size));
+      updateSunNote(readSet.size);
+      if (window.windowsSceneSync) window.windowsSceneSync();
+    }
+
+    function renderTopicOptions() {
+      const sel = document.getElementById('noteTopicSelect');
+      if (!sel) return;
+      const prevIdx = sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+      sel.innerHTML = '';
+      COPY[langMode].noteTopics.forEach((topicText) => {
+        const opt = document.createElement('option');
+        const cleaned = sanitizeVisibleText(topicText);
+        opt.value = cleaned;
+        opt.textContent = cleaned;
+        sel.appendChild(opt);
+      });
+      if (prevIdx < sel.options.length) {
+        sel.selectedIndex = prevIdx;
+      }
+    }
+
+    function renderLettersGrid() {
+      const gridEl = document.getElementById('lettersGrid');
+      const readSet = loadReadLetters();
+      gridEl.innerHTML = '';
+
+      LETTERS.forEach((letter, idx) => {
+        const card = document.createElement('article');
+        card.className = 'letter-card rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-2';
+
+        const numBadge = document.createElement('span');
+        numBadge.className = 'font-display text-lg font-bold text-bloodred';
+        setCleanText(numBadge, letter.num);
+
+        const statusBadge = document.createElement('span');
+        const isOpened = readSet.has(letter.id);
+        statusBadge.className = isOpened
+          ? 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-olive/35 text-blackbean'
+          : 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blackbean/10 text-blackbean/70';
+        setCleanText(statusBadge, isOpened ? COPY[langMode].openedBadge : COPY[langMode].unopenedBadge);
+
+        topRow.appendChild(numBadge);
+        topRow.appendChild(statusBadge);
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'font-display text-2xl font-bold text-blackbean leading-snug';
+        setCleanText(titleEl, langMode === 'hi' ? letter.titleHi : letter.titleEn);
+
+        const ctaWrap = document.createElement('div');
+        ctaWrap.className = 'pt-1';
+        const ctaSpan = document.createElement('span');
+        ctaSpan.className = 'inline-block text-xs font-bold uppercase tracking-wider text-bloodred';
+        setCleanText(ctaSpan, COPY[langMode].openLetterCta);
+        ctaWrap.appendChild(ctaSpan);
+
+        const bodyWrap = document.createElement('div');
+        bodyWrap.className = 'space-y-2';
+        bodyWrap.appendChild(topRow);
+        bodyWrap.appendChild(titleEl);
+
+        card.appendChild(bodyWrap);
+        card.appendChild(ctaWrap);
+
+        let downX = 0;
+        let downY = 0;
+        let pointerActive = false;
+        card.addEventListener('pointerdown', (e) => {
+          pointerActive = true;
+          downX = e.clientX;
+          downY = e.clientY;
+        });
+        card.addEventListener('pointercancel', () => {
+          pointerActive = false;
+        });
+        card.addEventListener('click', (e) => {
+          if (pointerActive) {
+            const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+            pointerActive = false;
+            if (dist > 8) return;
+          }
+          openLetterByIndex(idx);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLetterByIndex(idx);
+          }
+        });
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    function renderSupportLines() {
+      const listEl = document.getElementById('helplinesList');
+      listEl.innerHTML = '';
+
+      SUPPORT_LINES.forEach((line, idx) => {
+        const block = document.createElement('div');
+        block.className = 'border-t border-blackbean/15 pt-4 first:border-t-0 first:pt-0 space-y-2';
+
+        const heading = document.createElement('h3');
+        heading.className = 'text-sm sm:text-base font-bold text-blackbean';
+        setCleanText(heading, `${idx + 1}. ${langMode === 'hi' ? line.titleHi : line.titleEn}`);
+
+        const desc = document.createElement('p');
+        desc.className = 'text-xs sm:text-sm leading-relaxed text-blackbean/85';
+        setCleanText(desc, langMode === 'hi' ? line.detailHi : line.detailEn);
+
+        block.appendChild(heading);
+        block.appendChild(desc);
+
+        if (Array.isArray(line.actions) && line.actions.length > 0) {
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'flex flex-wrap items-center gap-2 pt-1';
+
+          line.actions.forEach((act) => {
+            const link = document.createElement('a');
+            link.href = act.href;
+            if (act.href.startsWith('http')) {
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+            }
+
+            const verb = act.type === 'call'
+              ? COPY[langMode].actionCall
+              : act.type === 'find'
+                ? COPY[langMode].actionFind
+                : COPY[langMode].actionOpen;
+            const targetLabel = langMode === 'hi' ? act.labelHi : act.labelEn;
+            setCleanText(link, `${verb} ${targetLabel}`);
+
+            link.className = act.type === 'call'
+              ? 'inline-flex items-center px-3.5 py-1.5 rounded-full bg-bloodred text-vanilla text-xs font-semibold hover:bg-blackbean transition-colors'
+              : 'inline-flex items-center px-3.5 py-1.5 rounded-full bg-blackbean text-vanilla text-xs font-semibold hover:bg-bloodred transition-colors';
+
+            btnGroup.appendChild(link);
+          });
+
+          block.appendChild(btnGroup);
+        }
+
+        listEl.appendChild(block);
+      });
+    }
+
+    function syncModalReadButton() {
+      const letter = LETTERS[currentLetterIndex];
+      if (!letter) return;
+      const isRead = loadReadLetters().has(letter.id);
+      const c = COPY[langMode];
+      setCleanText(document.getElementById('markReadBtnText'), isRead ? c.markedAsRead : c.markAsRead);
+    }
+
+    function openLetterByIndex(index) {
+      if (index < 0 || index >= LETTERS.length) return;
+      currentLetterIndex = index;
+      const letter = LETTERS[index];
+      saveReadLetter(letter.id);
+
+      const c = COPY[langMode];
+      setCleanText(document.getElementById('modalLetterNumber'), `${c.eyebrow} ${letter.num}`);
+      setCleanText(document.getElementById('modalLetterTitle'), langMode === 'hi' ? letter.titleHi : letter.titleEn);
+
+      const bodyEl = document.getElementById('modalLetterBody');
+      bodyEl.innerHTML = '';
+
+      const sections = [
+        { heading: c.sec1, text: langMode === 'hi' ? letter.p1Hi : letter.p1En },
+        { heading: c.sec2, text: langMode === 'hi' ? letter.p2Hi : letter.p2En },
+        { heading: c.sec3, text: langMode === 'hi' ? letter.p3Hi : letter.p3En },
+        { heading: c.sec4, text: langMode === 'hi' ? letter.p4Hi : letter.p4En },
+      ];
+
+      sections.forEach((sec) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'space-y-2 border-t border-blackbean/15 pt-4 first:border-t-0 first:pt-0';
+
+        const h4 = document.createElement('h4');
+        h4.className = 'font-display text-xl sm:text-2xl font-bold text-bloodred';
+        setCleanText(h4, sec.heading);
+
+        const para = document.createElement('p');
+        para.className = 'text-sm sm:text-base leading-relaxed text-blackbean';
+        setCleanText(para, sec.text);
+
+        wrap.appendChild(h4);
+        wrap.appendChild(para);
+        bodyEl.appendChild(wrap);
+      });
+
+      const modal = document.getElementById('letterModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      bodyEl.scrollTop = 0;
+
+      syncModalReadButton();
+      updateReadCount();
+      renderLettersGrid();
+    }
+
+    function closeLetterModal() {
+      const modal = document.getElementById('letterModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openRandomLetter() {
+      const randomIdx = Math.floor(Math.random() * LETTERS.length);
+      openLetterByIndex(randomIdx);
+    }
+
+    /* Whimsical 3D wax-sealed envelopes (strictly zero numbers, zero click/open) */
+    function createEnvelopeSvg(variant) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 120 84');
+      svg.setAttribute('class', 'floating-envelope-svg');
+
+      const addEl = (tag, attrs) => {
+        const el = document.createElementNS(ns, tag);
+        Object.keys(attrs).forEach((k) => el.setAttribute(k, attrs[k]));
+        svg.appendChild(el);
+        return el;
+      };
+
+      if (variant === 'burgundyGoldC') {
+        addEl('rect', { x: '4', y: '4', width: '112', height: '76', rx: '4', fill: '#6E1E2A', stroke: '#420E16', 'stroke-width': '1.5' });
+        addEl('polygon', { points: '4,80 60,38 116,80', fill: '#5D1822', stroke: '#420E16', 'stroke-width': '1.2' });
+        addEl('polygon', { points: '4,4 116,4 60,48', fill: '#7F2432', stroke: '#420E16', 'stroke-width': '1.3' });
+        addEl('circle', { cx: '60', cy: '47', r: '12.5', fill: '#D4A238', stroke: '#966A14', 'stroke-width': '1.5' });
+        addEl('circle', { cx: '60', cy: '47', r: '9.3', fill: 'none', stroke: '#F3E5C8', 'stroke-opacity': '0.55', 'stroke-width': '0.9' });
+        addEl('path', { d: 'M53.5 51 Q51.5 47 54 42.5 M66.5 51 Q68.5 47 66 42.5', fill: 'none', stroke: '#9CA66B', 'stroke-width': '1.1', 'stroke-linecap': 'round' });
+        const cText = addEl('text', {
+          x: '60',
+          y: '51',
+          'text-anchor': 'middle',
+          fill: '#5E3E08',
+          'font-family': '"Cormorant Garamond", Georgia, serif',
+          'font-style': 'italic',
+          'font-weight': '700',
+          'font-size': '13',
+        });
+        cText.textContent = 'C';
+      } else if (variant === 'creamRedRose') {
+        addEl('rect', { x: '4', y: '4', width: '112', height: '76', rx: '4', fill: '#F3E5C8', stroke: '#C8B492', 'stroke-width': '1.5' });
+        addEl('polygon', { points: '4,80 60,38 116,80', fill: '#EAD8B5', stroke: '#C8B492', 'stroke-width': '1.2' });
+        addEl('polygon', { points: '4,4 116,4 60,48', fill: '#F7EBD2', stroke: '#C8B492', 'stroke-width': '1.3' });
+        addEl('circle', { cx: '60', cy: '47', r: '12.5', fill: '#B91C1C', stroke: '#7F1111', 'stroke-width': '1.5' });
+        addEl('circle', { cx: '60', cy: '47', r: '8.8', fill: 'none', stroke: '#F3E5C8', 'stroke-opacity': '0.5', 'stroke-width': '0.9' });
+        addEl('circle', { cx: '60', cy: '45.8', r: '4.1', fill: '#D93838', stroke: '#F3E5C8', 'stroke-opacity': '0.65', 'stroke-width': '0.8' });
+        addEl('path', { d: 'M60 49.8 L60 55 M57.2 52.3 Q60 51.2 62.8 52.3', fill: 'none', stroke: '#9CA66B', 'stroke-width': '1.2', 'stroke-linecap': 'round' });
+      } else if (variant === 'laceIvoryRose') {
+        addEl('rect', { x: '4', y: '4', width: '112', height: '76', rx: '4', fill: '#EFE3CC', stroke: '#C2AC88', 'stroke-width': '1.5' });
+        addEl('polygon', { points: '4,80 60,38 116,80', fill: '#E4D2AF', stroke: '#C2AC88', 'stroke-width': '1.2' });
+        addEl('polygon', { points: '4,4 116,4 60,48', fill: '#F5E8CE', stroke: '#C2AC88', 'stroke-width': '1.3' });
+        addEl('path', {
+          d: 'M7 7 Q13 13 18 14 Q23 19 28 21 Q33 26 38 28 Q43 33 48 35 Q53 40 58 42 L62 42 Q67 40 72 35 Q77 33 82 28 Q87 26 92 21 Q97 19 102 14 Q107 13 113 7',
+          fill: 'none',
+          stroke: '#9C8782',
+          'stroke-width': '1.35',
+          'stroke-dasharray': '2.6 1.8',
+        });
+        addEl('ellipse', { cx: '60', cy: '47', rx: '10.8', ry: '13.2', fill: '#9A171E', stroke: '#5C0B10', 'stroke-width': '1.4' });
+        addEl('circle', { cx: '60', cy: '45.6', r: '4.4', fill: '#E5B84B', stroke: '#9E7218', 'stroke-width': '0.8' });
+        addEl('path', { d: 'M60 50 L60 55.8', fill: 'none', stroke: '#9CA66B', 'stroke-width': '1.3', 'stroke-linecap': 'round' });
+      } else {
+        addEl('rect', { x: '4', y: '4', width: '112', height: '76', rx: '4', fill: '#E6B8C2', stroke: '#C6939F', 'stroke-width': '1.5' });
+        addEl('polygon', { points: '4,80 60,38 116,80', fill: '#DBA6B2', stroke: '#C6939F', 'stroke-width': '1.2' });
+        addEl('polygon', { points: '4,4 116,4 60,48', fill: '#EEC4CE', stroke: '#C6939F', 'stroke-width': '1.3' });
+        addEl('circle', { cx: '60', cy: '47', r: '12.5', fill: '#CFA03E', stroke: '#946B17', 'stroke-width': '1.5' });
+        addEl('circle', { cx: '60', cy: '47', r: '9.1', fill: 'none', stroke: '#F3E5C8', 'stroke-opacity': '0.6', 'stroke-width': '0.9' });
+        const cText = addEl('text', {
+          x: '60',
+          y: '51',
+          'text-anchor': 'middle',
+          fill: '#5E3E08',
+          'font-family': '"Cormorant Garamond", Georgia, serif',
+          'font-style': 'italic',
+          'font-weight': '700',
+          'font-size': '13',
+        });
+        cText.textContent = 'C';
+      }
+
+      return svg;
+    }
+
+    function buildFloatingEnvelopes() {
+      const field = document.getElementById('floatingField');
+      field.innerHTML = '';
+
+      const configs = [
+        { left: '2.2%', top: '14%', dur: '21s', delay: '0s', rot: '-6deg', dx: '12px', dy: '-14px', variant: 'burgundyGoldC' },
+        { left: '83.5%', top: '18%', dur: '23s', delay: '-4s', rot: '5deg', dx: '-12px', dy: '-12px', variant: 'creamRedRose' },
+        { left: '3.2%', top: '44%', dur: '19s', delay: '-7s', rot: '6deg', dx: '11px', dy: '12px', variant: 'laceIvoryRose' },
+        { left: '84%', top: '48%', dur: '24s', delay: '-2s', rot: '-5deg', dx: '-11px', dy: '14px', variant: 'blushGoldC' },
+        { left: '2.6%', top: '73%', dur: '22s', delay: '-5s', rot: '-4deg', dx: '14px', dy: '-10px', variant: 'creamRedRose' },
+        { left: '83%', top: '75%', dur: '20s', delay: '-8s', rot: '6deg', dx: '-14px', dy: '-10px', variant: 'burgundyGoldC' },
+      ];
+
+      configs.forEach((cfg) => {
+        const slip = document.createElement('div');
+        slip.className = 'floating-envelope-prop';
+        slip.style.left = cfg.left;
+        slip.style.top = cfg.top;
+        slip.style.setProperty('--dur', cfg.dur);
+        slip.style.setProperty('--delay', cfg.delay);
+        slip.style.setProperty('--rot', cfg.rot);
+        slip.style.setProperty('--dx', cfg.dx);
+        slip.style.setProperty('--dy', cfg.dy);
+        slip.appendChild(createEnvelopeSvg(cfg.variant));
+        field.appendChild(slip);
+      });
+    }
+
+    function copyTextToClipboard(text, btnEl, textSpanEl) {
+      if (!text) return;
+      const doneFeedback = () => {
+        if (!btnEl || !textSpanEl) return;
+        setCleanText(textSpanEl, COPY[langMode].copiedBtnLabel);
+        btnEl.classList.add('bg-olive', 'border-olive', 'text-blackbean');
+        btnEl.classList.remove('bg-blackbean/10');
+        clearTimeout(btnEl._copyTimer);
+        btnEl._copyTimer = setTimeout(() => {
+          setCleanText(textSpanEl, COPY[langMode].copyBtnLabel);
+          btnEl.classList.remove('bg-olive', 'border-olive');
+          btnEl.classList.add('bg-blackbean/10');
+        }, 1800);
+      };
+
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          doneFeedback();
+        } catch (err) {
+          // Ignore copy fallback error
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(doneFeedback).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function applyLanguage(nextLang) {
+      langMode = nextLang === 'hi' ? 'hi' : 'en';
+      document.documentElement.lang = langMode;
+      document.body.classList.toggle('lang-hi', langMode === 'hi');
+
+      document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang') === langMode;
+        btn.classList.toggle('lang-pill-active', isActive);
+        btn.classList.toggle('lang-pill-inactive', !isActive);
+      });
+
+      const c = COPY[langMode];
+      setCleanText(document.getElementById('eyebrowText'), c.eyebrow);
+      setCleanText(document.getElementById('mainTitle'), c.mainTitle);
+      setCleanText(document.getElementById('mainSubtitle'), c.mainSubtitle);
+      setCleanText(document.getElementById('builtByLine'), c.builtByLine);
+      setCleanText(document.getElementById('introParagraph'), c.introParagraph);
+      setCleanText(document.getElementById('randomLetterBtnText'), c.randomLetterBtn);
+      setCleanText(document.getElementById('browseLettersBtnText'), c.browseLettersBtn);
+      setCleanText(document.getElementById('lettersSectionTitle'), c.lettersSectionTitle);
+      setCleanText(document.getElementById('lettersSectionSub'), c.lettersSectionSub);
+      setCleanText(document.getElementById('closeLetterBtnText'), c.closeBtn);
+      setCleanText(document.getElementById('prevLetterBtnText'), c.prevLetter);
+      setCleanText(document.getElementById('nextLetterBtnText'), c.nextLetter);
+      setCleanText(document.getElementById('helplinesEyebrow'), c.helplinesEyebrow);
+      setCleanText(document.getElementById('helplinesHeading'), c.helplinesHeading);
+      setCleanText(document.getElementById('sealedEyebrow'), c.sealedEyebrow);
+      setCleanText(document.getElementById('sealedHeading'), c.sealedHeading);
+      setCleanText(document.getElementById('sealedIntro'), c.sealedIntro);
+      setCleanText(document.getElementById('senderNameLabel'), c.senderNameLabel);
+      setCleanText(document.getElementById('senderEmailLabel'), c.senderEmailLabel);
+      setCleanText(document.getElementById('noteTopicLabel'), c.noteTopicLabel);
+      setCleanText(document.getElementById('noteMessageLabel'), c.noteMessageLabel);
+      setCleanText(document.getElementById('sealSubmitBtnText'), c.sealSubmitBtn);
+      setCleanText(document.getElementById('connectHeading'), c.connectHeading);
+      setCleanText(document.getElementById('connectSubtitle'), c.connectSubtitle);
+      setCleanText(document.getElementById('igChannelLabel'), c.igChannelLabel);
+      setCleanText(document.getElementById('emailChannelLabel'), c.emailChannelLabel);
+      setCleanText(document.getElementById('openInstagramText'), c.openBtnLabel);
+      setCleanText(document.getElementById('copyInstagramText'), c.copyBtnLabel);
+      setCleanText(document.getElementById('openEmailText'), c.openBtnLabel);
+      setCleanText(document.getElementById('copyEmailText'), c.copyBtnLabel);
+      setCleanText(document.getElementById('beforeYouGoHeading'), c.beforeYouGoHeading);
+      setCleanText(document.getElementById('closingPara1'), c.closingPara1);
+      setCleanText(document.getElementById('closingPara2'), c.closingPara2);
+      setCleanText(document.getElementById('closingLovePrefix'), c.closingLovePrefix);
+      setCleanText(document.getElementById('closingSignatureName'), c.closingSignatureName);
+      setCleanText(document.getElementById('bottomBookTitle'), c.bottomBookTitle);
+
+      renderTopicOptions();
+      updateReadCount();
+      renderLettersGrid();
+      renderSupportLines();
+
+      const letterModal = document.getElementById('letterModal');
+      if (letterModal && !letterModal.classList.contains('hidden')) {
+        openLetterByIndex(currentLetterIndex);
+      }
+    }
+
+    function showSealedStatus(message, isError) {
+      const box = document.getElementById('sealedStatusMsg');
+      setCleanText(box, message);
+      box.classList.remove('hidden', 'bg-olive/20', 'border-olive', 'text-blackbean', 'bg-bloodred/15', 'border-bloodred', 'text-bloodred');
+      if (isError) {
+        box.classList.add('bg-bloodred/15', 'border-bloodred', 'text-bloodred');
+      } else {
+        box.classList.add('bg-olive/20', 'border-olive', 'text-blackbean');
+      }
+    }
+
+    async function handleSealedSubmit(e) {
+      e.preventDefault();
+      const c = COPY[langMode];
+      const nameVal = document.getElementById('senderNameInput').value.trim();
+      const emailVal = document.getElementById('senderEmailInput').value.trim();
+      const topicVal = document.getElementById('noteTopicSelect').value.trim();
+      const msgVal = document.getElementById('noteMessageInput').value.trim();
+
+      if (!msgVal) {
+        showSealedStatus(c.noteEmptyError, true);
+        return;
+      }
+
+      const submitBtn = document.getElementById('sealSubmitBtn');
+      const submitBtnText = document.getElementById('sealSubmitBtnText');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+      setCleanText(submitBtnText, c.sealSendingBtn);
+
+      const templateParams = {
+        name: nameVal || 'Anonymous Reader',
+        email: emailVal || 'noreply@sealednote.local',
+        title: topicVal || 'A Sealed Note From How to Get Through It',
+        time: new Date().toLocaleString(),
+        message: msgVal,
+      };
+
+      try {
+        let delivered = false;
+        if (window.emailjs && typeof window.emailjs.send === 'function') {
+          await window.emailjs.send(
+            EMAILJS_SERVICE_ID,
+            EMAILJS_TEMPLATE_ID,
+            templateParams,
+            { publicKey: EMAILJS_PUBLIC_KEY }
+          );
+          delivered = true;
+        } else {
+          const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service_id: EMAILJS_SERVICE_ID,
+              template_id: EMAILJS_TEMPLATE_ID,
+              user_id: EMAILJS_PUBLIC_KEY,
+              template_params: templateParams,
+            }),
+          });
+          delivered = res.ok;
+        }
+
+        if (delivered) {
+          document.getElementById('sealedNoteForm').reset();
+          showSealedStatus(c.noteSentEmailJs, false);
+        } else {
+          showSealedStatus(c.noteSendError, true);
+        }
+      } catch (err) {
+        showSealedStatus(c.noteSendError, true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+        setCleanText(submitBtnText, COPY[langMode].sealSubmitBtn);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.emailjs && typeof window.emailjs.init === 'function') {
+        try {
+          window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+        } catch (err) {
+          // Fallback initialization if needed
+        }
+      }
+
+      document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      document.getElementById('randomLetterBtn').addEventListener('click', openRandomLetter);
+      document.getElementById('closeLetterModalBtn').addEventListener('click', closeLetterModal);
+
+      document.getElementById('prevLetterBtn').addEventListener('click', () => {
+        const prevIdx = (currentLetterIndex - 1 + LETTERS.length) % LETTERS.length;
+        openLetterByIndex(prevIdx);
+      });
+
+      document.getElementById('markReadToggleBtn').addEventListener('click', () => {
+        const letter = LETTERS[currentLetterIndex];
+        if (!letter) return;
+        toggleReadLetter(letter.id);
+        syncModalReadButton();
+        updateReadCount();
+        renderLettersGrid();
+      });
+
+      document.getElementById('nextLetterBtn').addEventListener('click', () => {
+        const nextIdx = (currentLetterIndex + 1) % LETTERS.length;
+        openLetterByIndex(nextIdx);
+      });
+
+      document.getElementById('letterModal').addEventListener('click', (e) => {
+        if (e.target.id === 'letterModal') closeLetterModal();
+      });
+
+      const copyIgBtn = document.getElementById('copyInstagramBtn');
+      const copyIgText = document.getElementById('copyInstagramText');
+      copyIgBtn.addEventListener('click', () => {
+        copyTextToClipboard(copyIgBtn.getAttribute('data-copy-value'), copyIgBtn, copyIgText);
+      });
+
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const copyEmailText = document.getElementById('copyEmailText');
+      copyEmailBtn.addEventListener('click', () => {
+        copyTextToClipboard(copyEmailBtn.getAttribute('data-copy-value'), copyEmailBtn, copyEmailText);
+      });
+
+      document.getElementById('sealedNoteForm').addEventListener('submit', handleSealedSubmit);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLetterModal();
+        }
+      });
+
+      buildFloatingEnvelopes();
+      applyLanguage('en');
+    });
+  </script>
+</body>
+</html>
